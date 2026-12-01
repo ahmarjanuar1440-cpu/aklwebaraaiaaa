@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="id" data-view="lap" data-pref="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LMS Akuntansi Keuangan • Kelas XI AKL</title>
+
+
+<style>
+:root{--bg:#07060d;--panel:#100e1c;--panel2:#171430;--line:#2a2650;--ink:#ece9fb;--muted:#9a95c4;--purple:#8b5cf6;--purple2:#a78bfa;--blue:#3b82f6;--sky:#38bdf8;--grad:linear-gradient(90deg,#8b5cf6,#3b82f6);
+color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 "DM Sans",system-ui,sans-serif;
+background-image:radial-gradient(60% 40% at 85% 0%,rgba(139,92,246,.28),transparent 70%),radial-gradient(50% 35% at 0% 25%,rgba(59,130,246,.18),transparent 70%);background-repeat:no-repeat}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.15;margin:0;letter-spacing:-.02em}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(7,6,13,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font:700 1rem Sora,sans-serif;text-decoration:none}
+.logo i{width:32px;height:32px;border-radius:9px;background:var(--grad);display:grid;place-items:center;font-style:normal;font-size:1rem}
+.btn{font:600 .95rem "DM Sans",sans-serif;border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:9px 18px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.pri{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 8px 28px rgba(99,102,241,.35)}
+.btn:focus-visible,.cell:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:64px 0 48px}
+.hero h1{font-size:clamp(2.1rem,5vw,3.6rem);font-weight:800}
+.hero h1 span{color:var(--purple2)}
+.hero p{color:var(--muted);max-width:52ch;margin:18px 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.jurnal{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 30px 80px rgba(59,130,246,.18),0 0 0 1px rgba(139,92,246,.15)}
+.jurnal h3{font-size:.95rem;color:var(--muted);font-weight:600;margin-bottom:12px}
+.jurnal table{width:100%;border-collapse:collapse;font:400 .85rem "JetBrains Mono",monospace}
+.jurnal th{color:var(--purple2);text-align:left;font-weight:600;padding:6px 4px;border-bottom:1px solid var(--line)}
+.jurnal td{padding:8px 4px}
+.jurnal .r{text-align:right}
+.jurnal .in{padding-left:22px;color:var(--muted)}
+.jurnal tfoot td{border-top:1px solid var(--line);color:var(--sky);font-weight:600}
+.ok{margin-top:12px;display:inline-block;font:600 .8rem "DM Sans",sans-serif;color:var(--sky);background:rgba(56,189,248,.12);padding:4px 12px;border-radius:99px}
+section{padding:40px 0}
+h2{font-size:clamp(1.6rem,3.5vw,2.2rem);margin-bottom:10px}
+.lede{color:var(--muted);max-width:62ch;margin:0 0 24px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;list-style:none;padding:0;margin:0}
+.steps li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative;overflow:hidden}
+.steps li::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--grad)}
+.steps b{display:block;font:700 1.05rem Sora,sans-serif;margin-bottom:4px}
+.steps span{color:var(--muted);font-size:.92rem}
+.board{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.scroll{overflow-x:auto}
+table.led{border-collapse:collapse;width:100%;min-width:700px}
+.led th{padding:14px 12px;text-align:left;font-size:.8rem;color:var(--muted);font-weight:600;background:var(--panel2);border-bottom:1px solid var(--line)}
+.led td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.led .c{text-align:center}
+.led tr.locked td{opacity:.45}
+.num{font:600 .85rem "JetBrains Mono",monospace;color:var(--purple2)}
+.cell{width:38px;height:38px;border:1.5px solid var(--purple);background:transparent;border-radius:10px;cursor:pointer;font:700 1rem "DM Sans";color:#fff}
+.cell.on{background:var(--grad);border-color:transparent;box-shadow:0 4px 16px rgba(59,130,246,.4)}
+.cell:disabled{border-color:var(--line);cursor:not-allowed}
+.bar{width:90px;height:8px;background:var(--panel2);border-radius:9px;overflow:hidden;display:inline-block;vertical-align:middle;margin-right:8px}
+.bar i{display:block;height:100%;background:var(--grad);transition:width .25s}
+.pct{font:600 .85rem "JetBrains Mono",monospace}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 20px;background:var(--panel2)}
+.ring{--p:0;width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--blue) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring b{width:50px;height:50px;border-radius:50%;background:var(--panel2);display:grid;place-items:center;font:700 .85rem "JetBrains Mono",monospace}
+.tot{display:flex;align-items:center;gap:14px}
+.small{color:var(--muted);font-size:.88rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.box h3{font-size:1.1rem;margin-bottom:6px}
+.box p{margin:0;color:var(--muted);font-size:.95rem}
+.xl{background:linear-gradient(120deg,rgba(139,92,246,.22),rgba(59,130,246,.18));border:1px solid var(--line);border-radius:18px;padding:28px}
+.xl p{margin:8px 0 0;max-width:64ch;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{font:600 .9rem "DM Sans",sans-serif;background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer}
+.tab.active{background:var(--grad);color:#fff;border-color:transparent}
+.tab:focus-visible,.opt:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.mat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
+.mat h3{font-size:1.5rem;margin-bottom:6px}
+.mat h4{font:700 .95rem Sora,sans-serif;color:var(--purple2);margin:20px 0 6px}
+.mat ul{margin:0;padding-left:20px}.mat li{margin:5px 0}
+.mat p{margin:0;color:var(--muted)}
+.mat .tujuan{color:var(--ink)}
+.mat .lock{display:inline-block;margin:8px 0 0;font-size:.85rem;color:var(--sky);background:rgba(56,189,248,.12);padding:4px 12px;border-radius:99px}
+.contoh{background:var(--panel2);border-left:3px solid var(--blue);border-radius:8px;padding:12px 14px;font:400 .9rem "JetBrains Mono",monospace}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opt{text-align:left;font:500 .95rem "DM Sans",sans-serif;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.opt.good{border-color:var(--sky);background:rgba(56,189,248,.15)}
+.opt.bad{border-color:#f472b6;background:rgba(244,114,182,.12)}
+.fb{margin-top:8px;font-size:.9rem;color:var(--sky)}
+.qq{margin:16px 0}.qq p{color:var(--ink);margin:0}
+.qo{text-align:left;font:500 .95rem "DM Sans",sans-serif;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer}
+.qo:disabled{cursor:default;color:var(--ink)}
+.qo.good{border-color:var(--sky);background:rgba(56,189,248,.15)}
+.qo.bad{border-color:#f472b6;background:rgba(244,114,182,.12)}
+.qo:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.skor{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--sky);font-weight:600;font-size:.9rem}
+.skor .btn{padding:5px 12px;font-size:.8rem}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0;color:var(--muted);font-size:.9rem}
+html[data-view="hp"] .hero{grid-template-columns:1fr;padding-top:36px}
+
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}html{scroll-behavior:auto}}
+body{background-image:radial-gradient(60% 40% at 85% 0%,rgba(139,92,246,.35),transparent 70%),radial-gradient(50% 35% at 0% 22%,rgba(59,130,246,.25),transparent 70%),linear-gradient(rgba(139,92,246,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(139,92,246,.05) 1px,transparent 1px);background-size:auto,auto,44px 44px,44px 44px;background-repeat:no-repeat,no-repeat,repeat,repeat}
+.hero h1{font-size:clamp(2.4rem,6vw,4.3rem);line-height:1.05}
+.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats{display:flex;gap:32px;margin-top:34px;flex-wrap:wrap}
+.stats b{display:block;font:800 1.9rem Sora,sans-serif;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats small{color:var(--muted);font-size:.85rem}
+.jurnal{border:1px solid transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(135deg,#8b5cf6,#3b82f6) border-box;transform:rotate(1.2deg);padding:24px}
+h2{display:flex;align-items:center;gap:12px}
+h2::before{content:"";width:6px;height:1.1em;border-radius:4px;background:var(--grad);flex:none}
+section{padding:48px 0}
+.steps li{padding:22px;background:linear-gradient(180deg,var(--panel2),var(--panel))}
+.steps b{font-size:1.2rem}
+.board,.mat{box-shadow:0 24px 70px rgba(0,0,0,.45),0 0 0 1px rgba(139,92,246,.12)}
+.tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px}
+.tab{white-space:nowrap;border-radius:99px;padding:9px 18px}
+.tab.active{box-shadow:0 6px 22px rgba(99,102,241,.45)}
+.mat{padding:32px}
+.mat h4{display:flex;align-items:center;gap:8px}
+.mat h4::before{content:"";width:18px;height:2px;background:var(--grad)}
+.qq{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.qq p{font-weight:500}
+.qq .opts{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.qbar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0}
+.qbar i{display:block;height:100%;background:var(--grad)}
+.pgs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.pg{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:600 .9rem "DM Sans",sans-serif;cursor:pointer}
+.pg.on{background:var(--grad);border-color:transparent}
+.pg.full:not(.on){border-color:var(--sky);color:var(--sky)}
+.pg:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.navq{display:flex;justify-content:space-between;gap:12px;margin-top:16px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.xl{padding:36px;background:linear-gradient(120deg,rgba(139,92,246,.3),rgba(59,130,246,.22))}
+footer{background:var(--panel);padding:32px 0}
+html[data-view="hp"] .jurnal{transform:none}
+html[data-view="hp"] .mat{padding:20px}
+
+
+:root{--bg:#fff;--panel:#fff;--panel2:#f1eeff;--line:#ddd8f6;--ink:#241d5e;--muted:#5d5d99;--purple:#8b5cf6;--purple2:#6d3fe0;--sky:#3b82f6;--blue:#3b82f6;--grad:linear-gradient(90deg,#8b5cf6,#3b82f6);color-scheme:light}
+body{background:#fff;background-image:none;color:var(--ink)}
+.btn.pri{box-shadow:0 8px 22px rgba(75,52,196,.3)}
+.board,.mat{box-shadow:0 14px 40px rgba(75,52,196,.14),0 0 0 1px var(--line)}
+.xl{background:linear-gradient(120deg,#8b5cf6,#3b82f6)}.xl h2{color:#fff}.xl p{color:#e9e3ff}
+section{padding:44px 0}
+.cell.on,.tab.active,.pg.on{color:#fff}
+footer{background:linear-gradient(180deg,#6a4fe6,#33298f);color:#ddd5ff;border:0;margin-top:48px;padding:32px 0}
+.sea{position:relative;overflow:hidden;min-height:660px;background:linear-gradient(180deg,#5b9bf7 0%,#6b5be8 52%,#3a2f9c 100%);color:#fff}
+.sea svg{position:absolute}
+.rays{inset:0;width:100%;height:100%}
+.blob{position:absolute;top:0;left:0;width:210px;height:118px;background:#fff;border-bottom-right-radius:100% 100%;z-index:3;padding:22px 0 0 28px}
+.logo2{display:flex;flex-direction:column;align-items:flex-start;gap:2px;color:#6d3fe0;text-decoration:none;font:800 .85rem Montserrat,sans-serif}
+.logo2 svg{position:static;width:36px;height:24px}
+.menu{position:absolute;top:34px;left:50%;transform:translateX(-50%);display:flex;gap:44px;z-index:3}
+.menu a{color:#fff;font:700 .78rem Montserrat,sans-serif;letter-spacing:.04em;text-decoration:none}
+.menu a:hover{text-decoration:underline}
+.srch{position:absolute;top:28px;right:46px;display:flex;z-index:3;width:230px}
+.srch input{flex:1;min-width:0;border:0;background:#e4dcff;padding:8px 12px;font:500 .8rem "DM Sans",sans-serif;color:#241d5e;border-radius:3px 0 0 3px}
+.srch button{border:0;background:#6d3fe0;color:#fff;width:34px;cursor:pointer;border-radius:0 3px 3px 0}
+.srch input:focus-visible,.srch button:focus-visible,.menu a:focus-visible,.more:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.center{position:relative;z-index:2;text-align:center;padding:170px 20px 0;max-width:640px;margin:0 auto}
+.center h1{font:800 clamp(2rem,5.6vw,3.7rem)/1.05 Montserrat,sans-serif;color:#e4dcff;text-shadow:0 2px 0 rgba(75,52,196,.35)}
+.script{font:500 clamp(1.6rem,3.6vw,2.4rem) "Dancing Script",cursive;color:#d4c8ff;margin:6px 0 0;position:relative;display:inline-block;padding-bottom:10px}
+.script::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:120px;height:2px;background:#a78bfa}
+.center .desc{font-size:.85rem;max-width:380px;margin:18px auto 0;color:#f1eeff;line-height:1.6}
+.jelly{left:1%;top:210px;width:300px}
+.coral{right:0;bottom:70px;width:min(48%,520px)}
+.coralL{left:0;bottom:60px;width:150px}
+.fx{width:26px}
+.b{position:absolute;border:1.5px solid rgba(255,255,255,.65);border-radius:50%}
+.soc{position:absolute;right:22px;top:76%;display:flex;flex-direction:column;gap:12px;z-index:3}
+.soc a{width:18px;height:18px;border-radius:5px;background:#3a2a9a;color:#fff;font:700 .6rem Montserrat,sans-serif;display:grid;place-items:center;text-decoration:none}
+.wave{left:0;bottom:-1px;width:100%;height:150px;z-index:2}
+.more{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);z-index:4;background:#6d3fe0;color:#fff;font:700 .78rem Montserrat,sans-serif;letter-spacing:.04em;padding:12px 34px;border-radius:99px;text-decoration:none;box-shadow:0 10px 24px rgba(75,52,196,.35)}
+html[data-view="hp"] .menu{gap:16px;top:76px}
+html[data-view="hp"] .srch{display:none}
+html[data-view="hp"] .blob{width:150px;height:90px;padding:14px 0 0 18px}
+html[data-view="hp"] .center{padding-top:150px}
+html[data-view="hp"] .jelly{width:170px;top:300px}
+html[data-view="hp"] .coral{width:70%}
+html[data-view="hp"] .soc{display:none}
+html[data-view="hp"] .sea{min-height:640px}
+
+
+[hidden]{display:none!important}
+.view{display:none}.view.on{display:block}
+.loginv{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(180deg,#5b9bf7 0%,#6b5be8 55%,#3a2f9c 100%)}
+.lcard{background:#fff;border-radius:20px;padding:32px;width:min(440px,100%);box-shadow:0 30px 80px rgba(40,20,110,.45)}
+.lcard svg{width:40px;height:26px}
+.lcard h1{font:800 1.6rem Montserrat,sans-serif;color:#6d3fe0;margin:10px 0 4px}
+.lcard p{margin:0 0 8px;color:var(--muted)}
+.lcard label{display:block;font-weight:600;font-size:.88rem;margin:14px 0 6px}
+.lcard input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font:500 1rem "DM Sans",sans-serif;color:var(--ink);background:#f7f5ff}
+.lcard input:focus-visible{outline:3px solid var(--sky);outline-offset:1px}
+.lcard .btn{width:100%;margin-top:18px;padding:13px}
+.lerr{color:#c0265a;font-size:.88rem;min-height:1.3em;margin-top:8px}
+.usr{position:absolute;top:24px;right:36px;display:flex;align-items:center;gap:10px;z-index:3;font:600 .8rem "DM Sans",sans-serif;max-width:320px}
+.usr span{background:rgba(255,255,255,.18);padding:7px 12px;border-radius:99px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.usr button{border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:99px;padding:6px 12px;cursor:pointer;font:600 .78rem "DM Sans",sans-serif}
+.usr button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sea.mini{min-height:150px}
+.sea.mini .center,.sea.mini .jelly,.sea.mini .coral,.sea.mini .coralL,.sea.mini .fx,.sea.mini .b,.sea.mini .more,.sea.mini .soc{display:none}
+.sea.mini .wave{height:46px}
+.menu a.act{text-decoration:underline;text-underline-offset:7px}
+.tab:disabled,.mcard:disabled{opacity:.5;cursor:not-allowed}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.terms div{background:var(--panel2);border-radius:10px;padding:10px 14px;font-size:.92rem}
+.terms b{display:block;color:var(--purple2)}
+.ingat{background:var(--panel2);border-left:4px solid var(--blue);border-radius:10px;padding:10px 18px}
+.mat p.tujuan{line-height:1.75}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:14px 0}
+.mcard{text-align:left;background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;font:inherit;color:var(--ink)}
+.mcard b{display:block;font:800 .75rem Montserrat,sans-serif;color:var(--purple2);letter-spacing:.05em}
+.mcard span{display:block;font-weight:600;margin:4px 0}
+.mcard small{color:var(--muted)}
+.mcard.on{border-color:var(--blue);box-shadow:0 0 0 3px rgba(139,92,246,.22)}
+.mcard:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.kstart{background:var(--panel2);border-radius:14px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.qhead h3{font-size:1.3rem}
+html[data-view="hp"] .usr{top:20px;right:12px;max-width:190px}
+html[data-view="hp"] .menu{top:78px}
+
+
+.loginv.sea{display:block;padding:0;min-height:100vh}
+.lwrap{position:relative;z-index:3;max-width:1000px;margin:0 auto;padding:70px 24px 130px;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;min-height:100vh}
+.lhero h1{font:800 clamp(2rem,5vw,3.4rem)/1.05 Montserrat,sans-serif;color:#e4dcff;text-shadow:0 2px 0 rgba(75,52,196,.35)}
+.lfeat{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.lfeat li{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);border-radius:12px;padding:10px 14px;font-size:.9rem;color:#f1eeff}
+.sea .lcard svg{position:static}
+.lcard{position:relative;z-index:3}
+.lcard h2.lt{font:800 1.5rem Montserrat,sans-serif;color:#6d3fe0;margin:10px 0 4px;display:block}
+.lcard h2.lt::before{display:none}
+.hi{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:6px 16px;border-radius:99px;font:600 .85rem "DM Sans",sans-serif;margin:0 0 14px;color:#fff}
+.pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.pills span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:6px 14px;border-radius:99px;font:600 .78rem "DM Sans",sans-serif;color:#fff}
+.cell.st{display:inline-grid;place-items:center;cursor:default;border-color:var(--line)}
+.cell.st.on{border-color:transparent}
+.guru{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.guru input{padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;font:500 .9rem "DM Sans",sans-serif;color:var(--ink)}
+.lanj{padding-top:28px;padding-bottom:0}
+.lcc{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(120deg,#8b5cf6,#3b82f6);color:#fff;border-radius:18px;padding:22px 26px;box-shadow:0 18px 40px rgba(75,52,196,.3)}
+.lcc small{display:block;opacity:.85;font-weight:600}
+.lcc b{display:block;font:800 1.2rem Montserrat,sans-serif;margin:2px 0}
+.lcc span{color:#e9e3ff;font-size:.92rem}
+.lcc .btn.pri{background:#fff;color:#4b34c4;border-color:#fff;box-shadow:none}
+@media (prefers-reduced-motion:no-preference){
+.jelly{animation:fl 6s ease-in-out infinite}
+.fx{animation:sw 9s ease-in-out infinite alternate}
+.b{animation:rise 7s linear infinite}
+.rays{animation:rp 8s ease-in-out infinite alternate}
+@keyframes fl{50%{transform:translateY(-14px)}}
+@keyframes sw{to{transform:translateX(26px)}}
+@keyframes rise{from{transform:translateY(0);opacity:.9}to{transform:translateY(-120px);opacity:0}}
+@keyframes rp{to{opacity:.55}}
+}
+html[data-view="hp"] .lwrap{grid-template-columns:1fr;padding-top:40px;gap:24px;min-height:auto}
+html[data-view="hp"] .lfeat{display:none}
+
+
+.blob,.menu,.usr{display:none!important}
+.sea.mini{display:none}
+.sea{min-height:600px}
+.center{padding-top:110px}
+#app:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr)}
+.main{min-width:0}
+.side,.topbar,.bnav{display:none}
+.slogo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font:800 1rem Montserrat,sans-serif}
+.slogo svg{width:34px;height:22px}
+.av{width:38px;height:38px;border-radius:50%;background:#fff;color:#6d3fe0;display:grid;place-items:center;font:800 1rem Montserrat,sans-serif;flex:none}
+.suser{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.12);border-radius:14px;padding:10px}
+.suser b{display:block;font-size:.86rem;line-height:1.25;word-break:break-word}
+.suser small{opacity:.8}
+.suser button,.tuser button{margin-left:auto;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:99px;padding:5px 11px;cursor:pointer;font:600 .74rem "DM Sans",sans-serif}
+.sstreak{background:rgba(255,255,255,.14);border-radius:12px;padding:8px 12px;font-weight:600;font-size:.85rem}
+.snav{display:grid;gap:4px}
+.snav a{display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:12px;color:#e9e3ff;text-decoration:none;font-weight:600;font-size:.92rem}
+.snav a i{font-style:normal}
+.snav a.act,.snav a:hover{background:rgba(255,255,255,.16);color:#fff}
+.sh{font:700 .7rem Montserrat,sans-serif;letter-spacing:.1em;opacity:.7;margin-top:4px}
+.smods{display:grid;gap:4px}
+.smods button{text-align:left;background:transparent;border:0;color:#ddd5ff;padding:7px 10px;border-radius:8px;font:500 .8rem "DM Sans",sans-serif;cursor:pointer}
+.smods button:hover:not(:disabled){background:rgba(255,255,255,.1)}
+.smods button:disabled{opacity:.45;cursor:not-allowed}
+.slogo:focus-visible,.snav a:focus-visible,.smods button:focus-visible,.suser button:focus-visible,.tuser button:focus-visible,.bnav a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.box h3{font-size:1.05rem;margin-bottom:8px}
+.toc a{display:block;padding:6px 0;color:var(--purple2);text-decoration:none;font-size:.88rem;border-bottom:1px solid var(--line)}
+.toc a:hover{text-decoration:underline}
+#note{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:400 .92rem/1.5 "DM Sans",sans-serif;color:var(--ink);background:#f7f5ff;resize:vertical}
+#note:focus-visible{outline:3px solid var(--sky);outline-offset:1px}
+.mlay{display:grid;gap:16px}
+.mside{display:grid;gap:14px;margin-top:4px}
+.qlay{display:flex;flex-direction:column;gap:14px}
+.qside .qt{font:700 1.4rem "JetBrains Mono",monospace;color:var(--purple2)}
+.qside .fin{font-weight:700;color:var(--sky);margin:8px 0 0}
+.qnav{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:10px 0}
+.qn{aspect-ratio:1;border-radius:6px;border:1px solid var(--line);background:#fff;font:600 .66rem "DM Sans",sans-serif;cursor:pointer;padding:0;color:var(--ink)}
+.qn.ok{background:#d9f0ff;border-color:var(--sky)}
+.qn.no{background:#fde4ee;border-color:#f472b6}
+.qn.cur{outline:2px solid var(--blue)}
+.qacts{display:flex;gap:8px;flex-wrap:wrap}
+.plist{display:none}
+.pc{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel)}
+.pc.lk{opacity:.55}
+.pt b{display:block;font:800 .72rem Montserrat,sans-serif;color:var(--purple2)}
+.pt span{font-weight:600}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:.78rem;color:var(--muted)}
+.chip.on{background:var(--grad);color:#fff;border-color:transparent}
+.rstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:linear-gradient(120deg,#8b5cf6,#3b82f6);color:#fff;border-radius:14px;padding:16px}
+.stat b{display:block;font:800 1.7rem Montserrat,sans-serif}
+.stat span{font-size:.82rem;opacity:.9}
+.brow{display:grid;grid-template-columns:150px 1fr 40px;gap:10px;align-items:center;margin:8px 0;font-size:.88rem}
+.bt{position:relative;height:14px;background:var(--panel2);border-radius:9px;overflow:hidden}
+.bt i{display:block;height:100%;border-radius:9px;background:var(--grad)}
+.bt i.low{background:#f472b6}
+.bt u{position:absolute;left:70%;top:0;bottom:0;border-left:2px dashed #4b34c4}
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:8px}
+.badge{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel);opacity:.45}
+.badge.on{opacity:1;border-color:var(--blue);background:var(--panel2)}
+.badge i{font-style:normal;font-size:1.6rem;display:block}
+.badge b{display:block}
+.badge span{font-size:.82rem;color:var(--muted)}
+.rsec{margin:22px 0 6px;font:800 1.1rem Sora,sans-serif}
+html[data-view="lap"] #app:not([hidden]){grid-template-columns:270px minmax(0,1fr)}
+html[data-view="lap"] .side{display:flex;flex-direction:column;gap:14px;position:sticky;top:0;height:100vh;overflow:auto;padding:22px 18px;background:linear-gradient(180deg,#6a4fe6,#33298f);color:#fff}
+html[data-view="lap"] .mlay{grid-template-columns:minmax(0,1fr) 270px;gap:20px;align-items:start}
+html[data-view="lap"] .mside{position:sticky;top:20px;margin-top:0}
+html[data-view="lap"] .qlay{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px;align-items:start}
+html[data-view="lap"] .qside{position:sticky;top:20px}
+html[data-view="lap"] .view>section{padding-left:12px;padding-right:12px}
+
+html[data-view="lap"] .plist{display:none!important}
+
+html[data-view="hp"] .topbar{display:flex;position:sticky;top:env(safe-area-inset-top,0px);z-index:30;align-items:center;justify-content:space-between;padding:10px 16px;background:linear-gradient(90deg,#6a4fe6,#4b34c4);color:#fff}
+html[data-view="hp"] .tuser{display:flex;gap:8px;align-items:center;font:600 .8rem "DM Sans",sans-serif}
+html[data-view="hp"] .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px rgba(75,52,196,.14)}
+html[data-view="hp"] .bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--muted);font:600 .66rem "DM Sans",sans-serif;padding:5px 0;border-radius:10px}
+html[data-view="hp"] .bnav a i{font-style:normal;font-size:1.25rem}
+html[data-view="hp"] .bnav a.act{color:#6d3fe0;background:var(--panel2)}
+html[data-view="hp"] .main{padding-bottom:86px}
+html[data-view="hp"] .toc,html[data-view="hp"] .qnav{display:none}
+html[data-view="hp"] .qside{order:-1}
+html[data-view="hp"] .sea{min-height:560px}
+html[data-view="hp"] .center{padding-top:80px}
+html[data-view="hp"] .qq .opts{grid-template-columns:1fr}
+html[data-view="hp"] .qo{min-height:48px;font-size:1rem}
+html[data-view="hp"] .qq p{font-size:1.05rem}
+html[data-view="hp"] .qq{padding:18px 16px}
+html[data-view="hp"] .brow{grid-template-columns:90px 1fr 34px}
+html[data-view="hp"] h2{font-size:1.5rem}
+html[data-view="hp"] section{padding:28px 0}
+
+html[data-view="hp"] .scroll{display:none}
+html[data-view="hp"] .plist{display:grid;gap:10px;padding:14px}
+
+@media print{.side,.topbar,.bnav,.sea,footer,.view:not(#v-rapor),#rprint,.tabs{display:none!important}#v-rapor{display:block!important}#app:not([hidden]){display:block}body{background:#fff}.stat{color:#000;background:#fff;border:1px solid #000}}
+
+.vsw{display:inline-flex;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);border-radius:99px;padding:3px;gap:2px}
+.vsw button{border:0;background:transparent;color:#fff;border-radius:99px;padding:4px 10px;font:600 .74rem "DM Sans",sans-serif;cursor:pointer}
+html[data-pref="auto"] .vsw [data-v="auto"],html[data-pref="hp"] .vsw [data-v="hp"],html[data-pref="lap"] .vsw [data-v="lap"]{background:#fff;color:#6d3fe0}
+.vsw button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.vsw.floating{position:absolute;top:16px;right:16px;z-index:6}
+.side .vsw{align-self:flex-start}
+html[data-view="hp"] body{background:#0c2a66}
+html[data-view="hp"] #app:not([hidden]){max-width:430px;margin:0 auto;background:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 30px 80px rgba(0,0,0,.55)}
+html[data-view="hp"] #v-login{max-width:430px;margin:0 auto}
+html[data-view="hp"] .bnav{left:50%;right:auto;width:min(100%,430px);transform:translateX(-50%)}
+html[data-view="lap"] body{min-width:1100px}
+
+.fh{position:absolute;opacity:.4;pointer-events:none}
+.fh2{display:inline-block;width:14px;height:13px;vertical-align:-2px}
+.heart{border:0;background:transparent;cursor:pointer;padding:4px;line-height:0;border-radius:50%;flex:none}
+.heart svg{width:32px;height:30px;transition:transform .15s}
+.heart svg path{fill:#d9d3f7}
+.heart.on svg path{fill:url(#lg)}
+.heart:hover svg{transform:scale(1.15)}
+.heart:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.mh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.fv{color:#e4dcff}
+.favs{padding-top:12px;padding-bottom:0}
+.favrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.favrow span{font-weight:700;color:var(--purple2)}
+.favrow .chip{cursor:pointer;background:#fff;font:600 .8rem "DM Sans",sans-serif;color:var(--purple2)}
+.favrow .chip:hover{background:var(--grad);color:#fff;border-color:transparent}
+.lfeat li::before{content:"\2665  ";color:#e4dcff}
+.main{background:linear-gradient(180deg,#fff 0%,#f6f2ff 100%)}
+.slogo svg{width:32px;height:30px}
+.lcard>svg{width:46px;height:42px}
+.btn.pri{transition:transform .15s,box-shadow .15s}
+.stat:nth-child(2){background:linear-gradient(120deg,#3b82f6,#6d3fe0)}
+.stat:nth-child(3){background:linear-gradient(120deg,#6d3fe0,#4b34c4)}
+.stat:nth-child(4){background:linear-gradient(120deg,#3b82f6,#2563eb)}
+.ring{background:conic-gradient(#8b5cf6,#3b82f6 calc(var(--p)*1%),var(--line) 0)}
+.center h1{text-shadow:0 0 36px rgba(139,92,246,.7),0 2px 0 rgba(75,52,196,.4)}
+.lcard h2.lt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lcc{position:relative;overflow:hidden}
+.lcc::after{content:"";position:absolute;right:-30px;top:-40px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.3),transparent 70%);pointer-events:none}
+.snav a.act{background:linear-gradient(90deg,rgba(255,255,255,.3),rgba(255,255,255,.08))}
+.burst{position:fixed;left:50%;top:60%;z-index:100;pointer-events:none}
+.burst i{position:absolute;width:26px;height:24px;color:var(--c);animation:bst 1.7s ease-out forwards}
+.burst svg{width:100%;height:100%;fill:currentColor}
+@keyframes bst{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1.2);opacity:0}}
+@media (hover:hover){
+.btn.pri:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(109,63,224,.45)}
+.steps li,.box,.mcard,.badge,.stat{transition:transform .2s,box-shadow .2s}
+.steps li:hover,.box:hover,.mcard:hover:not(:disabled),.badge.on:hover,.stat:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(109,63,224,.2)}}
+@media (prefers-reduced-motion:no-preference){
+.fh{animation:hrise 10s ease-in infinite}
+@keyframes hrise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.7}100%{transform:translateY(-480px) rotate(14deg) scale(1.1);opacity:0}}}
+.rscroll{overflow-x:auto}
+html[data-view="hp"] body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:#6a4fe6;z-index:60}
+.lcard{color:var(--ink)}
+.lcard label{color:var(--ink)}
+#v-login .jelly{left:-30px;top:auto;bottom:70px;width:230px;opacity:.85}
+.bnav{top:auto}
+.mlay{grid-template-columns:minmax(0,1fr)}
+.mat{min-width:0;overflow-wrap:anywhere}
+.contoh{overflow-x:auto}
+.mside,.qmain,.qside{min-width:0}
+html[data-view="hp"] .sea .jelly{opacity:.35}
+
+</style>
+<script>(function(){var p=null;try{p=localStorage.getItem("lms-akl-view")}catch(e){}var f=(p==="hp"||p==="lap");var d=document.documentElement;d.setAttribute("data-view",f?p:(window.innerWidth<900?"hp":"lap"));d.setAttribute("data-pref",f?p:"auto")})()</script>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Sora:wght@600;700;800&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Dancing+Script:wght@500&display=swap"></noscript>
+<script>(function(){var U=["https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Sora:wght@600;700;800&display=swap", "https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Dancing+Script:wght@500&display=swap"];
+function fonts(){U.forEach(function(u){var l=document.createElement("link");l.rel="stylesheet";l.href=u;l.media="print";l.onload=function(){l.media="all"};document.head.appendChild(l)})}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fonts);else fonts();
+window.addEventListener("error",function(e){try{var b=document.getElementById("errbar");if(!b){b=document.createElement("div");b.id="errbar";b.setAttribute("role","alert");b.style.cssText="position:fixed;left:0;right:0;top:0;z-index:9999;background:#fde4ee;color:#7a1238;padding:8px 14px;font:600 13px sans-serif";document.body.appendChild(b)}b.textContent="Terjadi kesalahan di halaman: "+(e.message||"tidak diketahui")}catch(x){}})})()</script>
+</head>
+<body>
+<noscript><div style="padding:16px;background:#fde4ee;color:#7a1238;font:600 15px sans-serif">Halaman ini membutuhkan JavaScript. Aktifkan JavaScript di browser lalu muat ulang.</div></noscript>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs><symbol id="hrt" viewBox="0 0 32 30"><path d="M16 28C6 20 2 14 2 9a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 5-4 11-14 19z"/></symbol><symbol id="fi" viewBox="0 0 24 12"><path d="M0 6Q8 0 16 5L24 0L22 6L24 12L16 7Q8 12 0 6Z" fill="#e2d9ff"/></symbol></svg>
+<div class="loginv sea" id="v-login">
+<div class="vsw floating" role="group" aria-label="Mode tampilan"><button data-v="auto">Auto</button><button data-v="hp" aria-label="Tampilan HP">&#128241; HP</button><button data-v="lap" aria-label="Tampilan laptop">&#128187; Laptop</button></div>
+<svg class="rays" viewBox="0 0 1000 660" preserveAspectRatio="none" aria-hidden="true"><g fill="#fff" opacity=".07"><path d="M380 0h90L260 660H120z"/><path d="M560 0h60L540 660H400z"/><path d="M730 0h110l90 660H720z"/></g></svg><svg class="jelly" viewBox="0 0 300 300" aria-hidden="true"><path d="M40 130C20 220 90 300 200 270C120 250 80 200 100 140Z" fill="#a48bf5" opacity=".45"/><g fill="none" stroke="#b9a6fa" stroke-width="2.5" stroke-linecap="round"><path d="M60 120C10 200 40 270 120 290"/><path d="M95 135C60 210 110 260 180 250"/><path d="M125 135C110 200 160 235 235 205"/></g><path d="M110 70C110 10 220 10 225 70C230 100 215 112 170 115C125 115 108 100 110 70Z" fill="#d9ccff"/><path d="M130 62C135 30 195 28 205 62C190 52 150 52 130 62Z" fill="#f0eaff" opacity=".85"/><path d="M118 105C130 125 150 110 165 124C180 110 205 128 218 104" stroke="#f0eaff" stroke-width="6" fill="none" stroke-linecap="round"/><g fill="#f3eeff"><circle cx="140" cy="80" r="4"/><circle cx="170" cy="90" r="3"/><circle cx="195" cy="78" r="4"/><circle cx="155" cy="68" r="3"/></g></svg>
+<svg class="coralL" viewBox="0 0 150 220" aria-hidden="true"><rect x="10" y="60" width="56" height="160" rx="12" fill="#5b3fd0"/><ellipse cx="38" cy="63" rx="28" ry="11" fill="#2a1c78"/><rect x="80" y="120" width="50" height="100" rx="12" fill="#3c2a9a"/><ellipse cx="105" cy="123" rx="25" ry="10" fill="#2a1c78"/></svg>
+<svg class="coral" viewBox="0 0 520 340" aria-hidden="true"><g stroke="#b9a6fa" fill="none" stroke-width="3" stroke-linecap="round" opacity=".85"><path d="M330 340C310 250 350 190 325 90"/><path d="M370 340C380 260 340 200 372 130"/><path d="M420 340C400 270 450 220 430 150"/><path d="M470 340C480 280 450 250 478 190"/></g><g fill="#7a5af0" opacity=".8"><ellipse cx="300" cy="230" rx="11" ry="42" transform="rotate(14 300 230)"/><ellipse cx="400" cy="210" rx="10" ry="46" transform="rotate(-12 400 210)"/><ellipse cx="450" cy="250" rx="9" ry="36" transform="rotate(18 450 250)"/></g><rect x="190" y="30" width="86" height="310" rx="14" fill="#4a2fb5"/><ellipse cx="233" cy="34" rx="43" ry="15" fill="#2a1c78"/><rect x="95" y="150" width="70" height="190" rx="12" fill="#5b3fd0"/><ellipse cx="130" cy="153" rx="35" ry="13" fill="#2a1c78"/><rect x="20" y="210" width="60" height="130" rx="12" fill="#3c2a9a"/><ellipse cx="50" cy="213" rx="30" ry="11" fill="#2a1c78"/><rect x="285" y="170" width="56" height="170" rx="12" fill="#5b3fd0"/><ellipse cx="313" cy="173" rx="28" ry="11" fill="#2a1c78"/></svg>
+<svg class="fx" style="left:12%;top:30%;width:24px" viewBox="0 0 24 12" aria-hidden="true"><use href="#fi" width="24" height="12"/></svg><svg class="fx" style="left:27%;top:47%;width:20px" viewBox="0 0 24 12" aria-hidden="true"><use href="#fi" width="24" height="12"/></svg><svg class="fx" style="left:44%;top:22%;width:22px" viewBox="0 0 24 12" aria-hidden="true"><use href="#fi" width="24" height="12"/></svg><svg class="fx" style="left:60%;top:38%;width:24px" viewBox="0 0 24 12" aria-hidden="true"><use href="#fi" width="24" height="12"/></svg><svg class="fx" style="left:72%;top:27%;width:20px" viewBox="0 0 24 12" aria-hidden="true"><use href="#fi" width="24" height="12"/></svg><svg class="fx" style="left:80%;top:58%;width:22px" viewBox="0 0 24 12" aria-hidden="true"><use href="#fi" width="24" height="12"/></svg><svg class="fx" style="left:36%;top:60%;width:18px" viewBox="0 0 24 12" aria-hidden="true"><use href="#fi" width="24" height="12"/></svg><svg class="fx" style="left:63%;top:64%;width:20px" viewBox="0 0 24 12" aria-hidden="true"><use href="#fi" width="24" height="12"/></svg><i class="b" style="left:88%;top:16%;width:14px;height:14px"></i><i class="b" style="left:90%;top:24%;width:9px;height:9px"></i><i class="b" style="left:7%;top:52%;width:10px;height:10px"></i><i class="b" style="left:52%;top:12%;width:8px;height:8px"></i><i class="b" style="left:93%;top:40%;width:12px;height:12px"></i>
+
+<svg class="fh" style="left:6%;bottom:8%;width:22px;animation-delay:-0s;fill:#c4b5fd" viewBox="0 0 32 30" aria-hidden="true"><use href="#hrt"/></svg><svg class="fh" style="left:18%;bottom:2%;width:14px;animation-delay:-2.5s;fill:#93c5fd" viewBox="0 0 32 30" aria-hidden="true"><use href="#hrt"/></svg><svg class="fh" style="left:34%;bottom:5%;width:18px;animation-delay:-5s;fill:#c4b5fd" viewBox="0 0 32 30" aria-hidden="true"><use href="#hrt"/></svg><svg class="fh" style="left:52%;bottom:0%;width:12px;animation-delay:-1.5s;fill:#93c5fd" viewBox="0 0 32 30" aria-hidden="true"><use href="#hrt"/></svg><svg class="fh" style="left:66%;bottom:6%;width:24px;animation-delay:-3.5s;fill:#c4b5fd" viewBox="0 0 32 30" aria-hidden="true"><use href="#hrt"/></svg><svg class="fh" style="left:80%;bottom:3%;width:16px;animation-delay:-6s;fill:#93c5fd" viewBox="0 0 32 30" aria-hidden="true"><use href="#hrt"/></svg><svg class="fh" style="left:92%;bottom:9%;width:20px;animation-delay:-4s;fill:#c4b5fd" viewBox="0 0 32 30" aria-hidden="true"><use href="#hrt"/></svg><div class="lwrap">
+<div class="lhero"><p class="hi">LMS Akuntansi dan Keuangan</p><h1>BELAJAR AKUNTANSI</h1><p class="script">dengan caramu sendiri</p>
+<ul class="lfeat"><li>6 modul: akuntansi keuangan, PJDM, pajak, akuntansi pemerintah, MYOB, dan UMKM</li><li>360 soal kuis pilihan ganda</li><li>Belajar berurutan, progres dan nilai tersimpan otomatis</li></ul></div>
+<div class="lcard">
+<svg viewBox="0 0 32 30" aria-hidden="true"><path fill="url(#lg)" stroke="#fff" stroke-width="1.6" d="M16 28C6 20 2 14 2 9a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 5-4 11-14 19z"/></svg>
+<h2 class="lt">Masuk ke LMS AKL</h2>
+<p>Isi data dirimu dulu sebelum mulai belajar.</p>
+<label for="nama">Nama lengkap</label>
+<input id="nama" autocomplete="name" placeholder="Contoh: Siti Aisyah Rahmawati">
+<label for="kelas">Kelas</label>
+<input id="kelas" list="kls" placeholder="Contoh: XI AKL 1">
+<datalist id="kls"><option value="XI AKL 1"><option value="XI AKL 2"><option value="XI AKL 3"><option value="XII AKL 1"><option value="XII AKL 2"></datalist>
+<div class="lerr" id="lerr" role="alert"></div>
+<button class="btn pri" id="lmasuk">Masuk</button>
+</div></div>
+<svg class="wave" viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 160V125C150 150 300 36 480 30C650 24 760 110 1000 100V160Z"/></svg>
+</div>
+<div id="app" hidden>
+<aside class="side" aria-label="Menu samping">
+<a class="slogo" href="#beranda"><svg viewBox="0 0 32 30" aria-hidden="true"><path fill="url(#lg)" stroke="#fff" stroke-width="1.6" d="M16 28C6 20 2 14 2 9a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 5-4 11-14 19z"/></svg>LMS AKL</a>
+<div class="suser"><span class="av" id="av"></span><div><b id="uname"></b><small id="ukelas"></small></div><button id="out">Keluar</button></div>
+<div class="sstreak" id="streak"></div>
+<div class="sh">TAMPILAN</div><div class="vsw" role="group" aria-label="Mode tampilan"><button data-v="auto">Auto</button><button data-v="hp" aria-label="Tampilan HP">&#128241; HP</button><button data-v="lap" aria-label="Tampilan laptop">&#128187; Laptop</button></div>
+<div class="snav" role="navigation" aria-label="Menu utama"><a class="nl" data-r="beranda" href="#beranda"><i>&#127968;</i> Beranda</a><a class="nl" data-r="materi" href="#materi"><i>&#128214;</i> Materi</a><a class="nl" data-r="kuis" href="#kuis"><i>&#9997;</i> Kuis</a><a class="nl" data-r="progres" href="#progres"><i>&#128200;</i> Progres</a><a class="nl" data-r="rapor" href="#rapor"><i>&#127941;</i> Rapor</a></div>
+<div class="sh">MODUL</div><div class="smods" id="smods"></div>
+</aside>
+<div class="main">
+<div class="topbar"><a class="slogo" href="#beranda"><svg viewBox="0 0 32 30" aria-hidden="true"><path fill="url(#lg)" stroke="#fff" stroke-width="1.6" d="M16 28C6 20 2 14 2 9a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 5-4 11-14 19z"/></svg>LMS AKL</a><span class="tuser"><div class="vsw" role="group" aria-label="Mode tampilan"><button data-v="auto">Auto</button><button data-v="hp" aria-label="Tampilan HP">&#128241;</button><button data-v="lap" aria-label="Tampilan laptop">&#128187;</button></div><span id="uname2"></span><button id="out2">Keluar</button></span></div>
+<header class="sea" id="hdr">
+
+<svg class="rays" viewBox="0 0 1000 660" preserveAspectRatio="none" aria-hidden="true"><g fill="#fff" opacity=".07"><path d="M380 0h90L260 660H120z"/><path d="M560 0h60L540 660H400z"/><path d="M730 0h110l90 660H720z"/></g></svg>
+<div class="blob"><a class="logo2" href="#beranda"><svg viewBox="0 0 32 30" aria-hidden="true"><path fill="url(#lg)" stroke="#fff" stroke-width="1.6" d="M16 28C6 20 2 14 2 9a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 5-4 11-14 19z"/></svg>LMS AKL</a></div>
+<div class="menu" role="navigation" aria-label="Menu utama"><a href="#beranda">BERANDA</a><a href="#materi">MATERI</a><a href="#kuis">KUIS</a><a href="#progres">PROGRES</a></div>
+
+<svg class="jelly" viewBox="0 0 300 300" aria-hidden="true"><path d="M40 130C20 220 90 300 200 270C120 250 80 200 100 140Z" fill="#a48bf5" opacity=".45"/><g fill="none" stroke="#b9a6fa" stroke-width="2.5" stroke-linecap="round"><path d="M60 120C10 200 40 270 120 290"/><path d="M95 135C60 210 110 260 180 250"/><path d="M125 135C110 200 160 235 235 205"/></g><path d="M110 70C110 10 220 10 225 70C230 100 215 112 170 115C125 115 108 100 110 70Z" fill="#d9ccff"/><path d="M130 62C135 30 195 28 205 62C190 52 150 52 130 62Z" fill="#f0eaff" opacity=".85"/><path d="M118 105C130 125 150 110 165 124C180 110 205 128 218 104" stroke="#f0eaff" stroke-width="6" fill="none" stroke-linecap="round"/><g fill="#f3eeff"><circle cx="140" cy="80" r="4"/><circle cx="170" cy="90" r="3"/><circle cx="195" cy="78" r="4"/><circle cx="155" cy="68" r="3"/></g></svg>
+<svg class="coralL" viewBox="0 0 150 220" aria-hidden="true"><rect x="10" y="60" width="56" height="160" rx="12" fill="#5b3fd0"/><ellipse cx="38" cy="63" rx="28" ry="11" fill="#2a1c78"/><rect x="80" y="120" width="50" height="100" rx="12" fill="#3c2a9a"/><ellipse cx="105" cy="123" rx="25" ry="10" fill="#2a1c78"/></svg>
+<svg class="coral" viewBox="0 0 520 340" aria-hidden="true"><g stroke="#b9a6fa" fill="none" stroke-width="3" stroke-linecap="round" opacity=".85"><path d="M330 340C310 250 350 190 325 90"/><path d="M370 340C380 260 340 200 372 130"/><path d="M420 340C400 270 450 220 430 150"/><path d="M470 340C480 280 450 250 478 190"/></g><g fill="#7a5af0" opacity=".8"><ellipse cx="300" cy="230" rx="11" ry="42" transform="rotate(14 300 230)"/><ellipse cx="400" cy="210" rx="10" ry="46" transform="rotate(-12 400 210)"/><ellipse cx="450" cy="250" rx="9" ry="36" transform="rotate(18 450 250)"/></g><rect x="190" y="30" width="86" height="310" rx="14" fill="#4a2fb5"/><ellipse cx="233" cy="34" rx="43" ry="15" fill="#2a1c78"/><rect x="95" y="150" width="70" height="190" rx="12" fill="#5b3fd0"/><ellipse cx="130" cy="153" rx="35" ry="13" fill="#2a1c78"/><rect x="20" y="210" width="60" height="130" rx="12" fill="#3c2a9a"/><ellipse cx="50" cy="213" rx="30" ry="11" fill="#2a1c78"/><rect x="285" y="170" width="56" height="170" rx="12" fill="#5b3fd0"/><ellipse cx="313" cy="173" rx="28" ry="11" fill="#2a1c78"/></svg>
+<svg class="fx" style="left:12%;top:30%;width:24px" viewBox="0 0 24 12" aria-hidden="true"><use href="#fi" width="24" height="12"/></svg><svg class="fx" style="left:27%;top:47%;width:20px" viewBox="0 0 24 12" aria-hidden="true"><use href="#fi" width="24" height="12"/></svg><svg class="fx" style="left:44%;top:22%;width:22px" viewBox="0 0 24 12" aria-hidden="true"><use href="#fi" width="24" height="12"/></svg><svg class="fx" style="left:60%;top:38%;width:24px" viewBox="0 0 24 12" aria-hidden="true"><use href="#fi" width="24" height="12"/></svg><svg class="fx" style="left:72%;top:27%;width:20px" viewBox="0 0 24 12" aria-hidden="true"><use href="#fi" width="24" height="12"/></svg><svg class="fx" style="left:80%;top:58%;width:22px" viewBox="0 0 24 12" aria-hidden="true"><use href="#fi" width="24" height="12"/></svg><svg class="fx" style="left:36%;top:60%;width:18px" viewBox="0 0 24 12" aria-hidden="true"><use href="#fi" width="24" height="12"/></svg><svg class="fx" style="left:63%;top:64%;width:20px" viewBox="0 0 24 12" aria-hidden="true"><use href="#fi" width="24" height="12"/></svg><i class="b" style="left:88%;top:16%;width:14px;height:14px"></i><i class="b" style="left:90%;top:24%;width:9px;height:9px"></i><i class="b" style="left:7%;top:52%;width:10px;height:10px"></i><i class="b" style="left:52%;top:12%;width:8px;height:8px"></i><i class="b" style="left:93%;top:40%;width:12px;height:12px"></i>
+<svg class="fh" style="left:6%;bottom:8%;width:22px;animation-delay:-0s;fill:#c4b5fd" viewBox="0 0 32 30" aria-hidden="true"><use href="#hrt"/></svg><svg class="fh" style="left:18%;bottom:2%;width:14px;animation-delay:-2.5s;fill:#93c5fd" viewBox="0 0 32 30" aria-hidden="true"><use href="#hrt"/></svg><svg class="fh" style="left:34%;bottom:5%;width:18px;animation-delay:-5s;fill:#c4b5fd" viewBox="0 0 32 30" aria-hidden="true"><use href="#hrt"/></svg><svg class="fh" style="left:52%;bottom:0%;width:12px;animation-delay:-1.5s;fill:#93c5fd" viewBox="0 0 32 30" aria-hidden="true"><use href="#hrt"/></svg><svg class="fh" style="left:66%;bottom:6%;width:24px;animation-delay:-3.5s;fill:#c4b5fd" viewBox="0 0 32 30" aria-hidden="true"><use href="#hrt"/></svg><svg class="fh" style="left:80%;bottom:3%;width:16px;animation-delay:-6s;fill:#93c5fd" viewBox="0 0 32 30" aria-hidden="true"><use href="#hrt"/></svg><svg class="fh" style="left:92%;bottom:9%;width:20px;animation-delay:-4s;fill:#c4b5fd" viewBox="0 0 32 30" aria-hidden="true"><use href="#hrt"/></svg><div class="center"><p class="hi" id="hi"></p><h1>BELAJAR AKUNTANSI</h1><p class="script">dengan caramu sendiri</p><p class="desc">Baca materi, kerjakan kuis, kumpulkan tugas, lalu praktek menyusun laporan keuangan. Guru memantau progres dan menilai secara manual.</p><div class="pills"><span>6 modul</span><span>360 soal kuis</span><span>KKM 70 / 75</span></div></div>
+<div class="soc"><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="Twitter">TW</a><a href="#" aria-label="Facebook">f</a></div>
+<svg class="wave" viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 160V125C150 150 300 36 480 30C650 24 760 110 1000 100V160Z"/></svg>
+<a class="more" href="#materi">LIHAT MODUL</a>
+</header>
+<main class="wrap view on" id="v-home"><section class="lanj" id="lanjut"></section><section class="favs" id="favs"></section><section id="alur">
+<h2>Empat tahap di setiap modul</h2>
+<p class="lede">Tiap tahap bernilai 25%. Selesaikan keempatnya untuk membuka modul berikutnya.</p>
+<ol class="steps">
+<li><b>1. Materi</b><span>Baca materi dan contoh transaksi.</span></li>
+<li><b>2. Kuis</b><span>Dinilai otomatis. KKM 70.</span></li>
+<li><b>3. Tugas</b><span>Dinilai guru. KKM 75.</span></li>
+<li><b>4. Praktek</b><span>Kumpulkan file hasil. KKM 75.</span></li>
+</ol>
+</section>
+
+<section id="demo">
+<h2>Buku progres semester</h2>
+<p class="lede">Status terisi otomatis: Materi saat selesai dibaca sampai bawah, Kuis saat nilai 70 atau lebih. Tugas dan Praktek dicentang oleh guru setelah menilai.</p>
+<div class="board">
+<div class="scroll"><table class="led">
+<thead><tr><th>#</th><th>Modul</th><th>JP</th><th class="c">Materi</th><th class="c">Kuis</th><th class="c">Tugas</th><th class="c">Praktek</th><th>Progres</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+<div class="plist" id="plist"></div>
+<div class="foot">
+<div class="tot"><div class="ring" id="ring"><b id="total">0%</b></div><div><b>Progres total</b><div class="small">KKM kuis 70 • tugas dan praktek 75</div></div></div>
+<div class="guru"><button class="btn" id="gbtn">Mode guru</button><span id="gform" hidden><input id="gkode" type="password" placeholder="Kode guru" aria-label="Kode guru"> <button class="btn pri" id="gok">Buka</button></span><button class="btn" id="reset" hidden>Kosongkan progres</button><span class="small" id="gmsg"></span></div>
+</div>
+</div>
+</section>
+
+<section id="peran">
+<h2>Peran di sistem</h2>
+<div class="grid">
+<div class="box"><h3>Siswa</h3><p>Daftar, belajar berurutan, kerjakan kuis, kumpulkan tugas dan file praktek, lalu baca feedback guru.</p></div>
+<div class="box"><h3>Guru</h3><p>Melihat siapa yang tertinggal, menilai tugas dan praktek, memberi feedback, dan mengelola modul serta soal.</p></div>
+<div class="box"><h3>Admin</h3><p>Mengelola akun, kelas, dan pengaturan sistem.</p></div>
+</div>
+</section>
+
+<section>
+<div class="xl"><h2>Praktek di setiap modul</h2>
+<p>Praktek memakai Microsoft Excel atau LibreOffice Calc, dan MYOB pada Modul 5. Kumpulkan file hasil beserta screenshot untuk dinilai guru.</p></div>
+</section>
+</main>
+<main class="wrap view" id="v-materi"><section><h2>Materi modul</h2><p class="lede">Pilih modul, lalu baca materinya dari atas ke bawah. Modul berikutnya terkunci sampai modul sebelumnya selesai 100%.</p><div class="tabs" id="mtabs"></div>
+<div class="mlay"><div class="mat" id="mpanel"></div><aside class="mside"><div class="box toc" id="toc"></div><div class="box"><h3>Catatan saya</h3><textarea id="note" rows="6" placeholder="Tulis catatan untuk modul ini..." aria-label="Catatan pribadi"></textarea><small class="small" id="nmsg"></small></div></aside></div></section></main>
+<main class="wrap view" id="v-kuis"><section><h2>Kuis modul</h2><p class="lede">Pilih modul, lalu tekan Kerjakan kuis. Setiap modul punya 60 soal pilihan ganda dengan urutan diacak. Nilai minimal 70 untuk lulus.</p><div id="kbox"></div></section></main>
+<main class="wrap view" id="v-rapor"><section><h2>Rapor belajar</h2><p class="lede">Ringkasan nilai, kemajuan, dan lencana milikmu.</p><div id="rbox"></div></section></main>
+<footer><div class="wrap">Dibuat dengan <svg class="fh2" viewBox="0 0 32 30" aria-hidden="true"><path fill="url(#lg)" d="M16 28C6 20 2 14 2 9a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 5-4 11-14 19z"/></svg> untuk siswa Akuntansi dan Keuangan Lembaga. Ganti nama sekolah, visi, dan isi modul sesuai kebutuhan.</div></footer>
+</div>
+<div class="bnav" role="navigation" aria-label="Menu utama"><a class="nl" data-r="beranda" href="#beranda"><i>&#127968;</i><span>Beranda</span></a><a class="nl" data-r="materi" href="#materi"><i>&#128214;</i><span>Materi</span></a><a class="nl" data-r="kuis" href="#kuis"><i>&#9997;</i><span>Kuis</span></a><a class="nl" data-r="progres" href="#progres"><i>&#128200;</i><span>Progres</span></a><a class="nl" data-r="rapor" href="#rapor"><i>&#127941;</i><span>Rapor</span></a></div>
+</div>
+<script>
+var MODS=[["Akuntansi keuangan",4],["PJDM: praktikum akuntansi jasa, dagang, dan manufaktur",4],["Pajak",3],["Akuntansi pemerintah",3],["MYOB",4],["Akuntansi UMKM",3]];
+var TN=['Akuntansi keuangan','PJDM','Pajak','Akt. pemerintah','MYOB','UMKM'];
+var MAT=[
+{n:'Akuntansi keuangan',tj:'Setelah belajar, kamu bisa mencatat transaksi usaha jasa dari bukti transaksi sampai menjadi laporan keuangan.',
+s:[['Apa itu akuntansi?','Akuntansi adalah cara mencatat, mengelompokkan, meringkas, dan melaporkan transaksi keuangan. Hasilnya membantu pemilik tahu kondisi usahanya: untung atau rugi, punya apa saja, dan berutang berapa.'],
+['Persamaan dasar akuntansi','Semua yang dimiliki usaha (aset) dibiayai oleh dua sumber: utang kepada pihak luar (liabilitas) dan uang pemilik sendiri (ekuitas). Karena itu rumusnya selalu seimbang.',['Aset = Liabilitas + Ekuitas','Aset: kas, piutang, perlengkapan, peralatan','Liabilitas: utang usaha, utang bank, utang gaji','Ekuitas: modal pemilik + laba - prive']],
+['Debit dan kredit','Debit artinya sisi kiri dan kredit artinya sisi kanan. Keduanya hanya posisi, bukan berarti naik atau turun. Setiap transaksi harus punya total debit yang sama dengan total kredit.',['Bertambah di debit: aset dan beban','Bertambah di kredit: liabilitas, ekuitas, dan pendapatan','Cara mudah: aset dan beban normalnya di debit, sisanya di kredit']],
+['Siklus akuntansi langkah demi langkah','Siklus adalah urutan pekerjaan akuntansi dalam satu periode.',['Bukti transaksi: kuitansi, faktur, nota','Jurnal umum: catat transaksi berurutan tanggal','Buku besar: kelompokkan per akun (posting)','Neraca saldo: cek total debit sama dengan kredit','Jurnal penyesuaian: sesuaikan akun di akhir periode','Laporan keuangan: laba rugi, perubahan ekuitas, posisi keuangan','Jurnal penutup: kosongkan akun nominal']],
+['Laporan keuangan','Susun laporan dengan urutan yang benar karena angkanya saling dipakai. Laporan laba rugi: pendapatan dikurangi beban menghasilkan laba. Laporan perubahan ekuitas: modal awal + laba - prive = modal akhir. Laporan posisi keuangan: aset sama dengan liabilitas ditambah ekuitas akhir.']],
+i:[['Aset','Sumber daya milik usaha'],['Liabilitas','Kewajiban kepada pihak luar'],['Ekuitas','Hak pemilik atas aset'],['Prive','Kas pemilik yang diambil untuk pribadi'],['Posting','Memindahkan angka jurnal ke buku besar'],['Akun nominal','Pendapatan, beban, dan prive yang ditutup tiap periode']],
+c:{j:'Contoh: dua transaksi pertama usaha jasa',l:['1 Jan: pemilik menyetor kas Rp5.000.000','Debit Kas 5.000.000 | Kredit Modal 5.000.000','3 Jan: beli perlengkapan tunai Rp750.000','Debit Perlengkapan 750.000 | Kredit Kas 750.000','Cek: total debit 5.750.000 = total kredit 5.750.000']},
+k:['Setiap transaksi punya dua sisi: debit dan kredit yang sama besar.','Kesalahan umum: menukar sisi debit dan kredit, atau mencatat prive sebagai beban.','Urutan laporan: laba rugi, perubahan ekuitas, lalu posisi keuangan.'],
+t:'Catat 10 transaksi usaha jasa lalu susun laporan keuangannya.',x:'Susun jurnal, buku besar, neraca lajur, dan laporan keuangan di Excel dengan rumus otomatis.'},
+{n:'PJDM: praktikum akuntansi jasa, dagang, dan manufaktur',tj:'Setelah belajar, kamu bisa membedakan tiga jenis perusahaan, lalu menghitung HPP dan laba kotor.',
+s:[['Tiga jenis perusahaan','Perusahaan jasa menjual layanan, misalnya salon dan bengkel. Perusahaan dagang membeli barang jadi lalu menjualnya kembali, misalnya toko. Perusahaan manufaktur membeli bahan baku, mengolahnya, lalu menjual barang jadi, misalnya pabrik.'],
+['Akun khusus perusahaan dagang','Perusahaan dagang punya akun yang tidak ada di perusahaan jasa.',['Pembelian: barang dagang yang dibeli','Retur dan potongan pembelian: mengurangi pembelian','Beban angkut pembelian: menambah pembelian','Penjualan, retur penjualan, dan potongan penjualan','Persediaan barang dagang: stok yang belum terjual']],
+['Menghitung HPP dan laba kotor','HPP (harga pokok penjualan) adalah biaya barang yang sudah terjual. Pada sistem periodik, persediaan dihitung di akhir periode lewat penghitungan stok.',['Pembelian bersih = pembelian + beban angkut - retur - potongan','HPP = persediaan awal + pembelian bersih - persediaan akhir','Laba kotor = penjualan bersih - HPP']],
+['Syarat pembayaran','Syarat 2/10, n/30 berarti pembeli mendapat diskon 2% jika lunas dalam 10 hari, dan paling lambat membayar penuh pada hari ke-30.'],
+['Perusahaan manufaktur','Biaya produksi terdiri dari bahan baku langsung, tenaga kerja langsung, dan overhead pabrik (listrik pabrik, penyusutan mesin). Barang yang selesai masuk persediaan barang jadi. Saat dijual, nilainya menjadi HPP.']],
+i:[['HPP','Harga pokok penjualan'],['Retur','Pengembalian barang karena rusak atau salah'],['2/10, n/30','Diskon 2% jika lunas 10 hari, jatuh tempo 30 hari'],['Overhead pabrik','Biaya produksi selain bahan baku dan tenaga kerja langsung'],['Sistem periodik','Persediaan dihitung di akhir periode']],
+c:{j:'Contoh: toko dagang satu bulan',l:['Penjualan 100.000.000, retur penjualan 4.000.000: penjualan bersih 96.000.000','Pembelian 45.000.000 + angkut 2.000.000 - retur 3.000.000: pembelian bersih 44.000.000','Persediaan awal 10.000.000, persediaan akhir 12.000.000','HPP = 10.000.000 + 44.000.000 - 12.000.000 = 42.000.000','Laba kotor = 96.000.000 - 42.000.000 = 54.000.000']},
+k:['Persediaan akhir dikurangkan dari HPP, bukan ditambahkan.','Jangan lupa mengurangi retur dan potongan pembelian.','Laba kotor belum dikurangi beban usaha.'],
+t:'Susun laporan laba rugi perusahaan dagang dari transaksi satu bulan.',x:'Buat kertas kerja dan laporan keuangan perusahaan dagang di Excel, lalu hitung harga pokok produksi perusahaan manufaktur sederhana.'},
+{n:'Pajak',tj:'Setelah belajar, kamu bisa menghitung PPN, PPh 21, dan PPh final UMKM secara dasar, lalu mencatatnya.',
+s:[['Mengapa ada pajak?','Pajak adalah kontribusi wajib warga kepada negara untuk kepentingan umum, seperti jalan, sekolah, dan layanan kesehatan. Wajib pajak punya NPWP dan melaporkan pajaknya lewat SPT.'],
+['PPN (Pajak Pertambahan Nilai)','PPN dikenakan atas barang dan jasa kena pajak. Konsumen yang menanggung, dan Pengusaha Kena Pajak yang memungut serta menyetorkannya.',['PPN keluaran: PPN yang dipungut saat menjual','PPN masukan: PPN yang dibayar saat membeli','PPN disetor = PPN keluaran - PPN masukan','Tarif nominal 12% dengan DPP nilai lain 11/12, jadi efektif 11% untuk barang non-mewah. Soal di LMS ini memakai 11%.']],
+['PPh 21 (penghasilan karyawan)','Penghasilan neto setahun dikurangi PTKP menghasilkan PKP. PTKP untuk wajib pajak tidak kawin tanpa tanggungan (TK/0) adalah Rp54.000.000 per tahun. Tarif lapisan pertama 5% untuk PKP sampai Rp60.000.000.',['PKP = penghasilan neto - PTKP','PPh setahun = tarif x PKP']],
+['PPh final UMKM','Usaha tertentu dikenai PPh final 0,5% dari omzet (peredaran bruto), tanpa dikurangi biaya. Batas omzet dan masa berlakunya diatur pemerintah, jadi selalu cek aturan terbaru di pajak.go.id.'],
+['Pencatatan pajak','Pada pembelian kredit, PPN masukan dicatat sebagai aset. Pada penjualan kredit, PPN keluaran dicatat sebagai utang kepada negara. Saat disetor, keduanya dikompensasikan.']],
+i:[['DPP','Dasar Pengenaan Pajak, nilai yang dikalikan tarif'],['PKP','Pengusaha Kena Pajak (PPN) atau Penghasilan Kena Pajak (PPh)'],['PTKP','Penghasilan Tidak Kena Pajak'],['SPT','Surat Pemberitahuan, laporan pajak'],['NPWP','Nomor Pokok Wajib Pajak']],
+c:{j:'Contoh: PPN dan PPh 21',l:['Jual barang DPP 10.000.000: PPN keluaran 11% = 1.100.000','Beli barang DPP 6.000.000: PPN masukan = 660.000','PPN disetor = 1.100.000 - 660.000 = 440.000','Penghasilan neto setahun 84.000.000, PTKP 54.000.000: PKP 30.000.000','PPh 21 setahun = 5% x 30.000.000 = 1.500.000']},
+k:['Jika harga sudah termasuk PPN, cari DPP dulu: harga dibagi 1,11.','PPh 21 dihitung dari PKP, bukan dari seluruh penghasilan.','Aturan pajak bisa berubah. Pastikan tarif yang dipakai sesuai aturan terbaru.'],
+t:'Hitung PPN dan PPh 21 dari data transaksi dan gaji yang diberikan guru.',x:'Buat tabel perhitungan PPN dan PPh di Excel, lengkap dengan jurnal pencatatan pajaknya.'},
+{n:'Akuntansi pemerintah',tj:'Setelah belajar, kamu bisa membaca dan menyusun laporan realisasi anggaran sederhana.',
+s:[['Beda dengan akuntansi usaha','Pemerintah tidak mencari laba. Tujuannya akuntabilitas: menunjukkan uang rakyat dipakai sesuai anggaran. Aturannya memakai Standar Akuntansi Pemerintahan (SAP).'],
+['Anggaran','APBN (pusat) dan APBD (daerah) disusun untuk satu tahun anggaran, dibahas bersama DPR atau DPRD, dilaksanakan, lalu dipertanggungjawabkan lewat laporan keuangan.'],
+['Unsur Laporan Realisasi Anggaran (LRA)','LRA membandingkan anggaran dengan realisasinya.',['Pendapatan: pajak, retribusi, dana transfer','Belanja operasi: pegawai, barang dan jasa, bantuan sosial','Belanja modal: membeli atau membangun aset tetap','Surplus atau defisit = pendapatan - belanja','Pembiayaan: penerimaan (misalnya pinjaman) dan pengeluaran (misalnya bayar pokok utang)','SILPA = surplus atau defisit + penerimaan pembiayaan - pengeluaran pembiayaan']],
+['Jenis pendapatan daerah','Pendapatan asli daerah (pajak dan retribusi daerah), pendapatan transfer (dana alokasi umum, dana alokasi khusus, dana bagi hasil), dan lain-lain pendapatan yang sah.'],
+['Laporan keuangan pemerintah','Terdiri dari LRA, LO (laporan operasional), LPE (perubahan ekuitas), Neraca, LAK (arus kas), dan CaLK (catatan atas laporan keuangan). Neraca menyajikan aset, kewajiban, dan ekuitas.']],
+i:[['APBN/APBD','Anggaran pendapatan dan belanja negara atau daerah'],['SAP','Standar Akuntansi Pemerintahan'],['LRA','Laporan Realisasi Anggaran'],['SILPA','Sisa lebih pembiayaan anggaran'],['Realisasi','Jumlah yang benar-benar diterima atau dibelanjakan']],
+c:{j:'Contoh: LRA sederhana',l:['Pendapatan 500.000.000','Belanja operasi 300.000.000 + belanja modal 120.000.000 = belanja 420.000.000','Surplus = 500.000.000 - 420.000.000 = 80.000.000','Penerimaan pembiayaan 20.000.000, pengeluaran pembiayaan 5.000.000','SILPA = 80.000.000 + 20.000.000 - 5.000.000 = 95.000.000']},
+k:['Surplus pemerintah bukan laba usaha.','Belanja modal menambah aset tetap, belanja operasi tidak.','Pendapatan transfer berasal dari pemerintah pusat.'],
+t:'Klasifikasikan 15 transaksi pemerintah daerah ke pendapatan, belanja, dan pembiayaan.',x:'Susun LRA sederhana pemerintah daerah di Excel dengan rumus surplus atau defisit dan SILPA.'},
+{n:'MYOB',tj:'Setelah belajar, kamu bisa menyiapkan data di MYOB, mencatat transaksi, dan mencetak laporan.',
+s:[['Mengapa memakai software akuntansi?','MYOB menghitung otomatis: begitu invoice diisi, jurnal, buku besar, dan laporan ikut terbentuk. Hasilnya tetap hanya benar jika kamu paham dasar debit dan kredit. Nama menu bisa sedikit berbeda antar versi.'],
+['Langkah persiapan','Lakukan berurutan sebelum mencatat transaksi.',['Buat company file baru (nama usaha dan periode)','Isi Accounts List (daftar akun)','Isi Card File: pelanggan dan pemasok','Isi Items List: data barang dan harga','Masukkan saldo awal']],
+['Modul utama','Setiap modul menangani satu jenis pekerjaan.',['Sales: invoice penjualan dan penerimaan dari pelanggan','Purchases: pembelian dari pemasok dan pembayarannya','Banking: terima dan bayar uang kas atau bank','Inventory: stok barang','Payroll: gaji karyawan','Reports: laba rugi, neraca, daftar piutang dan utang']],
+['Kode akun','Akun diberi kode berawalan angka supaya laporan rapi.',['1-xxxx aset','2-xxxx liabilitas','3-xxxx ekuitas','4-xxxx pendapatan','5-xxxx harga pokok penjualan','6-xxxx beban']],
+['Alur transaksi penjualan','Buat invoice di Sales, pilih pelanggan dan barang, isi jumlah, diskon, dan pajak. Setelah dicatat, piutang dan penjualan otomatis tercatat. Saat pelanggan membayar, catat penerimaannya sehingga piutang berkurang dan kas bertambah.']],
+i:[['Company file','Berkas data satu perusahaan'],['Accounts List','Daftar akun'],['Card File','Data pelanggan dan pemasok'],['Items List','Data barang dan jasa'],['Invoice','Tagihan penjualan']],
+c:{j:'Contoh: invoice penjualan di MYOB',l:['Pelanggan: Toko Maju','Barang: 10 unit @ Rp100.000 = 1.000.000','PPN 11% = 110.000','Total invoice = 1.110.000','Otomatis: piutang usaha 1.110.000, penjualan 1.000.000, PPN keluaran 110.000']},
+k:['Siapkan company file, akun, kartu, dan saldo awal sebelum transaksi.','Pilih akun dengan teliti, karena kode akun menentukan posisi di laporan.','Periksa laporan sebelum dicetak.'],
+t:'Tuliskan langkah membuat company file dan daftar akun untuk usaha dagang.',x:'Buat company file latihan di MYOB, catat 10 transaksi, lalu cetak laporan laba rugi dan neraca. Kumpulkan file atau screenshot hasilnya.'},
+{n:'Akuntansi UMKM',tj:'Setelah belajar, kamu bisa mencatat keuangan usaha kecil, menghitung untung, dan menentukan titik impas.',
+s:[['Apa itu UMKM?','UMKM adalah usaha mikro, kecil, dan menengah, misalnya warung, katering rumahan, dan toko online. Banyak UMKM tidak punya pembukuan, padahal catatan sederhana sudah membantu menentukan harga dan keuntungan.'],
+['Laporan keuangan menurut SAK EMKM','Terdiri dari laporan posisi keuangan, laporan laba rugi, dan catatan atas laporan keuangan. Bentuknya lebih sederhana daripada standar untuk perusahaan besar.'],
+['Pencatatan sederhana','Mulai dari kebiasaan kecil yang konsisten.',['Catat semua uang masuk dan keluar setiap hari','Pisahkan uang pribadi dan uang usaha','Simpan nota dan bukti','Catat piutang dan utang','Buat laporan laba rugi tiap bulan']],
+['Menghitung untung dan titik impas','Laba usaha = penjualan - HPP - beban usaha. Biaya tetap tidak berubah walau produksi berubah (sewa, gaji tetap). Biaya variabel naik turun mengikuti produksi (bahan baku, kemasan). Titik impas (BEP) adalah saat laba sama dengan nol.',['Margin kontribusi per unit = harga jual - biaya variabel per unit','BEP (unit) = biaya tetap / margin kontribusi per unit']],
+['Pajak UMKM','PPh final 0,5% dihitung dari omzet (penjualan), bukan dari laba. Cek ketentuan terbaru karena batas omzet dan masa berlaku dapat berubah.']],
+i:[['Omzet','Total penjualan sebelum dikurangi biaya'],['Biaya tetap','Biaya yang tetap meski produksi berubah'],['Biaya variabel','Biaya yang berubah mengikuti produksi'],['BEP','Break even point, titik impas'],['Margin','Selisih harga jual dan biaya']],
+c:{j:'Contoh: usaha kue',l:['Harga jual per kue 20.000, biaya variabel 14.000','Margin kontribusi = 20.000 - 14.000 = 6.000','Biaya tetap sebulan 6.000.000','BEP = 6.000.000 / 6.000 = 1.000 kue','Jual 1.500 kue: laba = (1.500 - 1.000) x 6.000 = 3.000.000']},
+k:['Pisahkan uang pribadi dan uang usaha.','Masukkan semua biaya, termasuk listrik dan upah sendiri, saat menghitung harga.','PPh final dihitung dari omzet, bukan laba.'],
+t:'Susun laporan keuangan sederhana untuk satu usaha UMKM pilihanmu.',x:'Buat laporan keuangan UMKM dan hitung titik impas di Excel.'}
+];
+var QZ=[
+[
+['Siklus akuntansi diawali dengan...',['Neraca saldo','Laporan keuangan','Bukti transaksi','Jurnal penutup'],2],
+['Neraca saldo disusun setelah...',['Penutupan','Posting ke buku besar','Laporan keuangan','Pembuatan bukti'],1],
+['Jurnal penyesuaian dibuat...',['Awal periode','Setelah penutupan','Akhir periode sebelum laporan keuangan','Setiap hari'],2],
+['Akun nominal ditutup untuk...',['Menambah aset','Mengosongkan saldo agar periode baru mulai dari nol','Menghapus utang','Mengubah bukti'],1],
+['Laporan perubahan ekuitas memuat...',['Daftar utang','Hanya kas','Hanya aset tetap','Modal awal, laba atau rugi, prive, dan modal akhir'],3],
+['Akumulasi penyusutan bersaldo normal di sisi...',['Debit','Kredit','Tidak ada','Keduanya'],1],
+['Beban dibayar di muka pada neraca termasuk...',['Liabilitas','Aset','Ekuitas','Pendapatan'],1],
+['Prinsip akrual mencatat transaksi saat...',['Kas diterima atau dibayar','Diminta pemilik','Akhir bulan saja','Transaksi terjadi'],3]
+],[
+['HPP perusahaan dagang (periodik) dihitung dengan...',['Persediaan awal + pembelian bersih - persediaan akhir','Persediaan akhir + pembelian','Penjualan - beban','Pembelian - penjualan'],0],
+['Pembelian bersih sama dengan...',['Pembelian + retur pembelian','Pembelian + angkut pembelian - retur dan potongan pembelian','Pembelian - angkut pembelian','Penjualan - pembelian'],1],
+['Laba kotor sama dengan...',['Penjualan - beban usaha','HPP - penjualan','Penjualan bersih - HPP','Pembelian - penjualan'],2],
+['Perusahaan yang membeli lalu menjual kembali barang tanpa mengolah disebut perusahaan...',['Jasa','Manufaktur','Nirlaba','Dagang'],3],
+['Perusahaan manufaktur mengolah bahan baku menjadi...',['Barang jadi','Piutang','Modal','Jasa'],0],
+['Biaya produksi terdiri dari bahan baku langsung, tenaga kerja langsung, dan...',['Beban pemasaran','Overhead pabrik','Beban bunga','Prive'],1],
+['Beban angkut pembelian menambah...',['Pendapatan','Modal','Harga pokok pembelian','Beban gaji'],2],
+['Retur penjualan bagi penjual...',['Menambah penjualan','Menambah pembelian','Mengurangi utang','Mengurangi penjualan'],3]
+],[
+['PPN adalah pajak atas...',['Penghasilan orang pribadi','Konsumsi barang dan jasa kena pajak','Kepemilikan tanah','Kekayaan bersih'],1],
+['PPh adalah pajak atas...',['Bangunan','Barang impor saja','Penghasilan','Kendaraan saja'],2],
+['NPWP singkatan dari...',['Nomor Pokok Wajib Pajak','Nomor Pembayaran Wajib Pajak','Nomor Pelaporan Wajib Pajak','Nomor Pokok Warga Pajak'],0],
+['SPT Tahunan wajib pajak orang pribadi dilaporkan paling lambat...',['30 April','31 Desember','31 Maret','30 Juni'],2],
+['Faktur pajak diterbitkan oleh...',['Pembeli','Bank','Kantor pos','Pengusaha Kena Pajak (penjual)'],3],
+['PPh yang dipotong dari gaji karyawan oleh pemberi kerja adalah PPh...',['Pasal 22','Pasal 21','Pasal 23','Pasal 25'],1],
+['Pajak masukan adalah PPN yang...',['Dipungut saat menjual','Dikenakan pada gaji','Dibayar saat membeli barang kena pajak','Dibayar tahunan'],2],
+['PKP berarti...',['Pajak Kena Penghasilan','Pengusaha Kena Pajak','Penghasilan Kena Potongan','Pembayaran Kas Pajak'],1]
+],[
+['Standar yang mengatur akuntansi pemerintahan di Indonesia adalah...',['SAK EMKM','PSAK 1 saja','SAP (Standar Akuntansi Pemerintahan)','IFRS saja'],2],
+['APBN disusun untuk jangka waktu...',['Satu bulan','Satu tahun anggaran','Lima tahun','Satu hari'],1],
+['LRA singkatan dari...',['Laporan Realisasi Anggaran','Laporan Realisasi Aset','Laporan Rencana Anggaran','Laporan Rugi Anggaran'],0],
+['Belanja pegawai termasuk belanja...',['Modal','Transfer','Tak terduga','Operasi'],3],
+['Belanja untuk membeli aset tetap termasuk belanja...',['Pegawai','Bunga','Modal','Hibah saja'],2],
+['Selisih pendapatan dan belanja disebut...',['Surplus atau defisit','Laba kotor','Modal','Piutang'],0],
+['SILPA adalah...',['Saldo laba','Sisa lebih pembiayaan anggaran','Surat izin pembayaran','Saldo kas awal'],1],
+['Laporan yang menyajikan aset, kewajiban, dan ekuitas pemerintah adalah...',['LRA','LO','Neraca','LAK'],2]
+],[
+['MYOB adalah...',['Sistem operasi','Aplikasi desain','Bahasa pemrograman','Perangkat lunak akuntansi'],3],
+['Modul MYOB untuk mencatat penjualan kepada pelanggan adalah...',['Sales','Purchases','Banking','Payroll'],0],
+['Modul untuk mencatat pembelian dari pemasok adalah...',['Sales','Banking','Purchases','Inventory'],2],
+['Daftar akun di MYOB disebut...',['Items List','Accounts List','Card File','Command Centre'],1],
+['Data pelanggan dan pemasok disimpan di...',['Accounts List','Reports','Card File','Setup Assistant'],2],
+['Data barang dagang dan stok dikelola di...',['Inventory (Items List)','Card File','Banking','Reports'],0],
+['Laporan laba rugi dicetak dari menu...',['Setup','Reports','Banking','Payroll'],1],
+['Langkah awal sebelum mencatat transaksi di MYOB adalah...',['Mencetak laporan','Menutup buku','Menghapus akun','Membuat company file'],3]
+],[
+['SAK EMKM digunakan oleh entitas...',['Mikro, kecil, dan menengah','Perusahaan terbuka besar','Pemerintah pusat','Bank asing'],0],
+['Laporan keuangan SAK EMKM terdiri dari...',['Hanya neraca','LRA dan LO','Laporan posisi keuangan, laporan laba rugi, dan catatan atas laporan keuangan','Hanya kas'],2],
+['Pencatatan sederhana UMKM minimal mencatat...',['Hanya pajak','Pemasukan dan pengeluaran kas','Hanya aset tetap','Hanya utang'],1],
+['Memisahkan keuangan pribadi dan usaha penting agar...',['Pajak hilang','Modal nol','Laba usaha terlihat jelas','Tidak perlu laporan'],2],
+['Titik impas (BEP) adalah kondisi saat...',['Rugi terbesar','Laba terbesar','Utang lunas','Laba sama dengan nol'],3],
+['Contoh biaya tetap adalah...',['Bahan baku per unit','Sewa tempat usaha bulanan','Komisi penjualan','Kemasan per unit'],1],
+['Harga jual dikurangi biaya variabel per unit disebut...',['Laba kotor','Beban tetap','Margin kontribusi per unit','Prive'],2],
+['PPh final UMKM dihitung dari...',['Omzet (peredaran bruto)','Laba bersih','Aset','Utang'],0]
+]];
+function R(seed){var s=(seed*7919+13)%2147483646+1;return function(n){s=(s*16807)%2147483647;return s%n}}
+function rp(n){return 'Rp'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function mk(r,q,ok,ws){var o=[ok];ws.forEach(function(w){if(o.indexOf(w)<0&&o.length<4)o.push(w)});for(var i=o.length-1;i>0;i--){var j=r(i+1),t=o[i];o[i]=o[j];o[j]=t}return [q,o,o.indexOf(ok)]}
+function nm(r,q,v,sp,u){u=u||(1+r(4))*1000000;var ws=sp.concat([v+u,v+2*u,v+3*u,v-u,v-2*u,v+4*u]).filter(function(x){return x>0});return mk(r,q,rp(v),ws.map(rp))}
+function am(r,lo,hi){return (lo+r(hi-lo+1))*1000000}
+function sm(r,lo,hi){return (lo+r(hi-lo+1))*50000}
+function rot(r,a){var k=r(a.length);return a.slice(k).concat(a.slice(0,k))}
+var EF=['Aset naik, ekuitas naik','Aset naik, liabilitas naik','Aset turun, liabilitas turun','Aset turun, ekuitas turun','Satu aset naik, aset lain turun'];
+var SC=[['Pemilik menyetor kas',0],['Membeli peralatan secara kredit',1],['Membayar utang usaha secara tunai',2],['Membayar beban gaji secara tunai',3],['Menerima pendapatan jasa secara tunai',0],['Membeli perlengkapan secara tunai',4],['Menerima pelunasan piutang usaha',4],['Pemilik mengambil kas untuk keperluan pribadi',3],['Membeli kendaraan secara kredit',1]];
+var KL=[['Kas','Aset'],['Piutang usaha','Aset'],['Peralatan','Aset'],['Perlengkapan','Aset'],['Utang usaha','Liabilitas'],['Utang bank','Liabilitas'],['Utang gaji','Liabilitas'],['Modal pemilik','Ekuitas']];
+var J=[['Dibeli peralatan secara tunai','Debit Peralatan, kredit Kas'],['Dibeli peralatan secara kredit','Debit Peralatan, kredit Utang usaha'],['Diterima pendapatan jasa secara tunai','Debit Kas, kredit Pendapatan jasa'],['Pendapatan jasa belum diterima tunainya','Debit Piutang usaha, kredit Pendapatan jasa'],['Dibayar utang usaha secara tunai','Debit Utang usaha, kredit Kas'],['Dibayar beban gaji secara tunai','Debit Beban gaji, kredit Kas'],['Pemilik menyetor kas','Debit Kas, kredit Modal'],['Pemilik mengambil kas untuk pribadi','Debit Prive, kredit Kas'],['Diterima pelunasan piutang usaha','Debit Kas, kredit Piutang usaha'],['Dibayar beban listrik secara tunai','Debit Beban listrik, kredit Kas'],['Dibeli perlengkapan secara tunai','Debit Perlengkapan, kredit Kas'],['Diterima uang muka dari pelanggan','Debit Kas, kredit Pendapatan diterima di muka']];
+var SD=[['Kas','Debit'],['Peralatan','Debit'],['Piutang usaha','Debit'],['Beban gaji','Debit'],['Prive','Debit'],['Perlengkapan','Debit'],['Utang usaha','Kredit'],['Modal','Kredit'],['Pendapatan jasa','Kredit'],['Pendapatan diterima di muka','Kredit']];
+var AK=['Kas','Piutang usaha','Peralatan','Utang usaha','Perlengkapan','Bank'];
+var JS=[['Perlengkapan terpakai','Debit Beban perlengkapan, kredit Perlengkapan'],['Penyusutan peralatan','Debit Beban penyusutan, kredit Akumulasi penyusutan'],['Gaji belum dibayar','Debit Beban gaji, kredit Utang gaji'],['Sewa dibayar di muka sudah terpakai','Debit Beban sewa, kredit Sewa dibayar di muka'],['Uang muka pelanggan sudah menjadi pendapatan','Debit Pendapatan diterima di muka, kredit Pendapatan jasa'],['Jasa sudah diberikan tetapi belum ditagih','Debit Piutang usaha, kredit Pendapatan jasa'],['Bunga bank belum dibayar','Debit Beban bunga, kredit Utang bunga']];
+var LP=[['Pendapatan jasa','Laporan laba rugi'],['Beban gaji','Laporan laba rugi'],['Prive','Laporan perubahan ekuitas'],['Kas','Laporan posisi keuangan'],['Utang usaha','Laporan posisi keuangan'],['Peralatan','Laporan posisi keuangan'],['Beban sewa','Laporan laba rugi'],['Piutang usaha','Laporan posisi keuangan']];
+var PT=[['Menutup akun pendapatan jasa','Debit Pendapatan jasa, kredit Ikhtisar laba rugi'],['Menutup akun beban gaji','Debit Ikhtisar laba rugi, kredit Beban gaji'],['Menutup ikhtisar laba rugi saat berlaba','Debit Ikhtisar laba rugi, kredit Modal'],['Menutup ikhtisar laba rugi saat rugi','Debit Modal, kredit Ikhtisar laba rugi'],['Menutup akun prive','Debit Modal, kredit Prive']];
+var NK=[['Kas',1],['Piutang usaha',1],['Peralatan',1],['Utang usaha',1],['Modal',1],['Pendapatan jasa',0],['Beban gaji',0],['Beban sewa',0],['Beban listrik',0],['Prive',0],['Beban penyusutan',0]];
+function sisi(r,c){var s=SD[c%SD.length];return mk(r,'Saldo normal akun '+s[0]+' berada di sisi...',s[1],['Debit','Kredit','Debit dan kredit sama besar','Tidak punya saldo normal'])}
+function ekuitas(r){var A=am(r,10,90),L=am(r,1,A/1e6-1);return nm(r,'Aset usaha '+rp(A)+' dan liabilitas '+rp(L)+'. Ekuitasnya adalah...',A-L,[A+L,L,A])}
+function asetT(r){var L=am(r,2,40),E=am(r,2,60);return nm(r,'Liabilitas '+rp(L)+' dan ekuitas '+rp(E)+'. Total aset usaha adalah...',L+E,[Math.abs(E-L),E,L])}
+function labaF(r){var P=am(r,10,80),B=am(r,10,80);if(P===B)B+=1000000;var d=Math.abs(P-B);return mk(r,'Pendapatan '+rp(P)+' dan beban '+rp(B)+'. Hasil usaha periode ini adalah...',(P>B?'Laba ':'Rugi ')+rp(d),[(P>B?'Rugi ':'Laba ')+rp(d),'Laba '+rp(P+B),'Rugi '+rp(P+B),'Impas'])}
+function modalF(r){var M=am(r,20,80),L=am(r,2,15),Pv=am(r,1,6);return nm(r,'Modal awal '+rp(M)+', laba '+rp(L)+', prive '+rp(Pv)+'. Modal akhir adalah...',M+L-Pv,[M+L+Pv,M-L-Pv,M+L,M-L+Pv])}
+function jurnalF(r,c){var s=J[c%12];return mk(r,'Transaksi: '+s[0]+' '+rp(am(r,1,25))+'. Jurnalnya adalah...',s[1],rot(r,J.map(function(j){return j[1]})))}
+function adjF(r,c){var s=JS[c%7];return mk(r,'Data penyesuaian: '+s[0]+' '+rp(sm(r,4,40))+'. Jurnal penyesuaiannya adalah...',s[1],rot(r,JS.map(function(j){return j[1]})))}
+function suppF(r){var A=sm(r,10,40),S=sm(r,2,9);return nm(r,'Perlengkapan awal periode '+rp(A)+', sisa akhir periode '+rp(S)+'. Beban perlengkapan yang diakui adalah...',A-S,[A,S,A+S],100000)}
+function cls(q,L,o){return function(r,c){var s=L[c%L.length];return mk(r,q+s[0]+' termasuk...',s[1],rot(r,o))}}
+function ppnF(r){var D=am(r,10,200);return nm(r,'DPP penjualan '+rp(D)+'. PPN efektif 11% adalah...',D*11/100,[D,D*12/100,D*111/100],110000)}
+function dppF(r){var D=am(r,10,100),H=D*111/100;return nm(r,'Harga jual termasuk PPN 11% sebesar '+rp(H)+'. DPP-nya adalah...',D,[H,H-D,H*11/100],100000)}
+function setorF(r){var K=am(r,20,90),M=am(r,2,19);return nm(r,'PPN keluaran '+rp(K)+' dan PPN masukan '+rp(M)+'. PPN yang harus disetor adalah...',K-M,[K+M,K,M],1000000)}
+function pkpF(r){var N=am(r,60,110);return nm(r,'Penghasilan neto setahun '+rp(N)+' dan PTKP TK/0 Rp54.000.000. PKP adalah...',N-54000000,[N,N+54000000,54000000],1000000)}
+function pphF(r){var K=am(r,6,56);return nm(r,'PKP seorang wajib pajak '+rp(K)+' (sampai Rp60.000.000, tarif 5%). PPh terutang setahun adalah...',K*5/100,[K*15/100,K,K*10/100],200000)}
+function finalF(r){var O=am(r,50,400);return nm(r,'Omzet sebulan usaha UMKM '+rp(O)+'. PPh final 0,5% adalah...',O*5/1000,[O/100,O*5/100,O*2/100],500000)}
+var JP=[['Dibeli barang secara kredit dengan PPN masukan','Debit Pembelian dan PPN masukan, kredit Utang usaha'],['Dijual barang secara kredit dengan PPN keluaran','Debit Piutang usaha, kredit Penjualan dan PPN keluaran'],['PPN keluaran lebih besar dari PPN masukan lalu disetor','Debit PPN keluaran, kredit PPN masukan dan Kas'],['Gaji dibayar dengan potongan PPh 21','Debit Beban gaji, kredit Utang PPh 21 dan Kas']];
+function jpF(r,c){var s=JP[c%4];return mk(r,'Transaksi: '+s[0]+' '+rp(am(r,1,25))+'. Jurnalnya adalah...',s[1],rot(r,JP.map(function(j){return j[1]})))}
+function hppF(r){var PA=am(r,5,30),PB=am(r,20,80),PK=am(r,5,30);return nm(r,'Persediaan awal '+rp(PA)+', pembelian bersih '+rp(PB)+', persediaan akhir '+rp(PK)+'. HPP adalah...',PA+PB-PK,[PA+PB+PK,PB-PK,PA+PB],1000000)}
+function pbF(r){var P=am(r,30,90),A=am(r,1,5),Rr=am(r,1,6),D=am(r,1,4);return nm(r,'Pembelian '+rp(P)+', beban angkut pembelian '+rp(A)+', retur pembelian '+rp(Rr)+', potongan pembelian '+rp(D)+'. Pembelian bersih adalah...',P+A-Rr-D,[P-A-Rr-D,P+A+Rr+D,P+A],1000000)}
+function lkF(r){var S=am(r,50,120),Rt=am(r,1,8),H=am(r,20,40);return nm(r,'Penjualan '+rp(S)+', retur penjualan '+rp(Rt)+', HPP '+rp(H)+'. Laba kotor adalah...',S-Rt-H,[S-H,S+Rt-H,S-Rt],1000000)}
+function bpF(r){var B=am(r,20,60),T=am(r,10,40),O=am(r,5,20);return nm(r,'Bahan baku langsung '+rp(B)+', tenaga kerja langsung '+rp(T)+', overhead pabrik '+rp(O)+'. Total biaya produksi adalah...',B+T+O,[B+T,B+O,T+O],1000000)}
+function diskF(r){var x=am(r,10,50);return nm(r,'Penjualan kredit '+rp(x)+' dengan syarat 2/10, n/30. Dilunasi pada hari ke-8. Kas yang diterima adalah...',x*98/100,[x,x*102/100,x*90/100],200000)}
+function persF(r){var PA=am(r,5,30),PB=am(r,20,80),H=am(r,10,(PA+PB)/1e6-3);return nm(r,'Persediaan awal '+rp(PA)+', pembelian bersih '+rp(PB)+', HPP '+rp(H)+'. Persediaan akhir adalah...',PA+PB-H,[PA+PB+H,PB-H,PA+PB],1000000)}
+var JD=[['Dibeli barang dagang secara kredit','Debit Pembelian, kredit Utang usaha'],['Dijual barang secara kredit','Debit Piutang usaha, kredit Penjualan'],['Retur pembelian','Debit Utang usaha, kredit Retur pembelian'],['Retur penjualan','Debit Retur penjualan, kredit Piutang usaha'],['Dibayar beban angkut pembelian tunai','Debit Beban angkut pembelian, kredit Kas'],['Dijual barang secara tunai','Debit Kas, kredit Penjualan']];
+function jdF(r,c){var s=JD[c%6];return mk(r,'Transaksi: '+s[0]+' '+rp(am(r,1,25))+'. Jurnalnya adalah...',s[1],rot(r,JD.map(function(j){return j[1]})))}
+function sdF(r){var P=am(r,100,500),B=am(r,100,500);if(P===B)B+=1000000;var d=Math.abs(P-B);return mk(r,'Pendapatan daerah '+rp(P)+' dan belanja daerah '+rp(B)+'. Hasilnya adalah...',(P>B?'Surplus ':'Defisit ')+rp(d),[(P>B?'Defisit ':'Surplus ')+rp(d),'Surplus '+rp(P+B),'Defisit '+rp(P+B),'SILPA '+rp(d)])}
+function silpaF(r){var P=am(r,200,500),B=am(r,150,199),Pn=am(r,10,60),Pg=am(r,1,9);return nm(r,'Pendapatan '+rp(P)+', belanja '+rp(B)+', penerimaan pembiayaan '+rp(Pn)+', pengeluaran pembiayaan '+rp(Pg)+'. SILPA adalah...',P-B+Pn-Pg,[P-B,P-B+Pn+Pg,P+B+Pn-Pg],5000000)}
+function btF(r){var a=am(r,50,200),b=am(r,30,150),c=am(r,20,100);return nm(r,'Belanja pegawai '+rp(a)+', belanja barang dan jasa '+rp(b)+', belanja modal '+rp(c)+'. Total belanja adalah...',a+b+c,[a+b,b+c,a+c],5000000)}
+function realF(r){var p=[75,80,85,90,95][r(5)],A=am(r,100,500);return mk(r,'Anggaran belanja '+rp(A)+' dengan realisasi '+rp(A*p/100)+'. Persentase realisasinya adalah...',p+'%',[(p+5)+'%',(p-5)+'%',(p+10)+'%',(p-10)+'%'])}
+var BL=[['Gaji PNS','Belanja operasi'],['Pembelian komputer','Belanja modal'],['Pembangunan gedung','Belanja modal'],['Perjalanan dinas','Belanja operasi'],['Pembelian ATK','Belanja operasi'],['Pembelian kendaraan dinas','Belanja modal'],['Bantuan sosial','Belanja operasi'],['Pembangunan jalan','Belanja modal']];
+var PD=[['Pajak daerah','Pendapatan asli daerah'],['Retribusi daerah','Pendapatan asli daerah'],['Dana alokasi umum','Pendapatan transfer'],['Dana bagi hasil','Pendapatan transfer'],['Hasil pengelolaan kekayaan daerah','Pendapatan asli daerah'],['Dana alokasi khusus','Pendapatan transfer']];
+var KA=[['Kas dan bank','1-xxxx'],['Piutang usaha','1-xxxx'],['Peralatan','1-xxxx'],['Utang usaha','2-xxxx'],['Utang bank','2-xxxx'],['Modal pemilik','3-xxxx'],['Pendapatan penjualan','4-xxxx'],['Harga pokok penjualan','5-xxxx'],['Beban gaji','6-xxxx'],['Beban listrik','6-xxxx']];
+function kaF(r,c){var s=KA[c%10];return mk(r,'Di MYOB, akun '+s[0]+' diberi kode awal...',s[1],rot(r,['1-xxxx','2-xxxx','3-xxxx','4-xxxx','5-xxxx','6-xxxx']))}
+var MN=[['mencatat penjualan kredit kepada pelanggan','Sales'],['mencatat pembelian dari pemasok','Purchases'],['mencatat penerimaan dan pembayaran lewat kas atau bank','Banking'],['mengelola data barang dan stok','Inventory'],['menghitung gaji karyawan','Payroll'],['menyimpan data pelanggan dan pemasok','Card File'],['mengatur daftar akun','Accounts List'],['mencetak laporan keuangan','Reports']];
+function mnF(r,c){var s=MN[c%8];return mk(r,'Untuk '+s[0]+', pengguna MYOB memakai...',s[1],rot(r,MN.map(function(m){return m[1]})))}
+function invF(r){var q=2+r(19),h=(1+r(20))*100000;return nm(r,'Invoice penjualan '+q+' unit @ '+rp(h)+' dengan PPN 11%. Total invoice adalah...',q*h*111/100,[q*h,q*h*11/100,q*h*89/100],500000)}
+function dscF(r){var T=am(r,10,100),d=[5,10,20][r(3)];return nm(r,'Invoice '+rp(T)+' mendapat diskon '+d+'%. Jumlah yang ditagih adalah...',T*(100-d)/100,[T,T*d/100,T*(100+d)/100],500000)}
+function pivF(r){var a=am(r,10,40),b=am(r,10,40),c=am(r,1,9);return nm(r,'Saldo awal piutang usaha '+rp(a)+', penjualan kredit '+rp(b)+', pelunasan pelanggan '+rp(c)+'. Saldo akhir piutang adalah...',a+b-c,[a+b+c,a-b+c,a+b],1000000)}
+function stokF(r){var s=(1+r(20))*10,b=(1+r(20))*10,j=(1+r((s+b)/10-1))*10,v=s+b-j;return mk(r,'Stok awal '+s+' unit, pembelian '+b+' unit, penjualan '+j+' unit. Stok akhir adalah...',v+' unit',[s+b+j,b-j+10,s+b,v+10,v+20].map(function(x){return x+' unit'}))}
+function lbF(r){var P=am(r,60,100),H=am(r,10,35),B=am(r,5,20);return nm(r,'Penjualan '+rp(P)+', HPP '+rp(H)+', beban usaha '+rp(B)+'. Laba usaha adalah...',P-H-B,[P-H,P-B,P+H-B],1000000)}
+function hpuF(r){var n=[100,200,250,500][r(4)],c=(2+r(10))*5000;return nm(r,'Biaya produksi '+rp(n*c)+' untuk '+n+' unit. Harga pokok per unit adalah...',c,[n*c,c*2,c+5000],5000)}
+function bepF(r){var m=(1+r(9))*5000,v=(5+r(10))*5000,u=[20,40,50,100,200][r(5)];return mk(r,'Biaya tetap '+rp(u*m)+', harga jual '+rp(v+m)+' per unit, biaya variabel '+rp(v)+' per unit. Titik impas (BEP) adalah...',u+' unit',[u*2,u/2,u+20,u+50].map(function(x){return x+' unit'}))}
+function mgF(r){var P=am(r,10,50),p=[10,15,20,25][r(4)];return mk(r,'Penjualan '+rp(P)+' dan laba bersih '+rp(P*p/100)+'. Margin laba bersih adalah...',p+'%',[(p+5)+'%',(p-5)+'%',(p+10)+'%',(p*2)+'%'])}
+function kasF(r){var a=am(r,5,30),b=am(r,10,50),c=am(r,1,9);return nm(r,'Kas awal bulan '+rp(a)+', penerimaan '+rp(b)+', pengeluaran '+rp(c)+'. Kas akhir bulan adalah...',a+b-c,[a+b+c,a-b+c,a+b],1000000)}
+var BV=[['Sewa tempat usaha','Biaya tetap'],['Gaji tetap karyawan','Biaya tetap'],['Penyusutan peralatan','Biaya tetap'],['Bahan baku','Biaya variabel'],['Kemasan per unit','Biaya variabel'],['Komisi penjualan','Biaya variabel'],['Upah per unit produksi','Biaya variabel'],['Asuransi tahunan','Biaya tetap']];
+var GEN=[
+[ekuitas,asetT,modalF,labaF,jurnalF,adjF,suppF,sisi],
+[hppF,pbF,lkF,bpF,diskF,persF,jdF],
+[ppnF,dppF,setorF,pkpF,pphF,finalF,jpF],
+[sdF,silpaF,btF,realF,cls('Pengeluaran ',BL,['Belanja operasi','Belanja modal','Belanja transfer','Pembiayaan']),cls('Penerimaan ',PD,['Pendapatan asli daerah','Pendapatan transfer','Lain-lain pendapatan yang sah','Pembiayaan'])],
+[kaF,mnF,invF,dscF,pivF,stokF],
+[lbF,hpuF,bepF,mgF,kasF,cls('',BV,['Biaya tetap','Biaya variabel','Pendapatan','Prive']),finalF]
+];
+QZ.forEach(function(Q,i){var G=GEN[i],seen={};Q.forEach(function(q){seen[q[0]]=1});for(var k=0;k<52;k++){var g=null,a=0;do{g=G[(k+a)%G.length](R(i*1000+k+7+a*131),Math.floor(k/G.length)+a);a++}while(seen[g[0]]&&a<40);seen[g[0]]=1;Q.push(g)}});
+
+var UK='lms-akl-user',user=null,S=null,NL={},KEY='',NK='',curM=0,qSel=-1,qRun=-1,ANS={},PG={},RD={},RK='',gm=false,HK='',HR=[],NT={},NK2='',ORD={},T0={},TD={},FAV={},FVK='';
+function $(i){return document.getElementById(i)}
+function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function ss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function slug(n){return n.toLowerCase().replace(/[^a-z0-9]+/g,'-')}
+function li(t){return '<li>'+t+'</li>'}
+function blank(){return MODS.map(function(){return [0,0,0,0]})}
+function done(i){return S[i].every(Boolean)}
+function save(){ss(KEY,JSON.stringify(S))}
+function cellHtml(i,k,open){
+ var on=S[i][k],can=gm&&open&&((k===2&&S[i][0]&&S[i][1]&&!S[i][3])||(k===3&&S[i][2]));
+ if(can)return '<td class="c"><button class="cell'+(on?' on':'')+'" data-i="'+i+'" data-k="'+k+'" aria-label="Nilai guru modul '+(i+1)+(k===2?' tugas':' praktek')+'">'+(on?'&#10003;':'')+'</button></td>';
+ return '<td class="c"><span class="cell st'+(on?' on':'')+'" role="img" aria-label="'+(on?'selesai':'belum selesai')+'">'+(on?'&#10003;':'')+'</span></td>'}
+function renderProg(){
+ var h='',pl='',sum=0;
+ MODS.forEach(function(m,i){var open=i===0||done(i-1),pct=S[i].reduce(function(a,b){return a+b},0)*25;sum+=pct;
+  pl+='<div class="pc'+(open?'':' lk')+'"><div class="pt"><b>Modul '+(i+1)+'</b><span>'+m[0]+(open?'':' &#128274;')+'</span></div><div class="chips">'+['Materi','Kuis','Tugas','Praktek'].map(function(n,k){return '<span class="chip'+(S[i][k]?' on':'')+'">'+(S[i][k]?'&#10003; ':'')+n+'</span>'}).join('')+'</div><span class="bar"><i style="width:'+pct+'%"></i></span> <span class="pct">'+pct+'%</span></div>';
+  h+='<tr class="'+(open?'':'locked')+'"><td class="num">'+(i+1)+'</td><td>'+m[0]+(open?'':' &#128274;')+'</td><td class="num">'+m[1]+'</td>';
+  for(var k=0;k<4;k++)h+=cellHtml(i,k,open);
+  h+='<td><span class="bar"><i style="width:'+pct+'%"></i></span><span class="pct">'+pct+'%</span></td></tr>'});
+ $('rows').innerHTML=h;$('plist').innerHTML=pl;var t=Math.round(sum/MODS.length);$('total').textContent=t+'%';$('ring').style.setProperty('--p',t)}
+function renderLanjut(){
+ var i=0;while(i<MODS.length-1&&done(i))i++;
+ if(done(MODS.length-1)){$('lanjut').innerHTML='<div class="lcc"><div><small>Selamat</small><b>Semua modul selesai</b><span>Kamu sudah menyelesaikan semua modul semester ini.</span></div></div>';return}
+ var st=!S[i][0]?['Langkah berikutnya: baca materinya sampai bawah','Baca materi']:!S[i][1]?['Langkah berikutnya: kerjakan kuis 60 soal','Kerjakan kuis']:!S[i][2]?['Kuis lulus. Menunggu guru menilai tugas','Lihat materi']:['Menunggu guru menilai praktek','Lihat materi'];
+ $('lanjut').innerHTML='<div class="lcc"><div><small>Lanjutkan belajar</small><b>Modul '+(i+1)+': '+MAT[i].n+'</b><span>'+st[0]+'</span></div><button class="btn pri" id="lgo" data-m="'+i+'">'+st[1]+'</button></div>'}
+function matHtml(i){
+ var m=MAT[i],open=i===0||done(i-1);
+ var h='<div class="mh"><h3>Modul '+(i+1)+': '+m.n+'</h3><button class="heart'+(FAV[i]?' on':'')+'" id="mfav" aria-pressed="'+(FAV[i]?'true':'false')+'" aria-label="Tandai modul favorit">'+HP+'</button></div>'+(open?'':'<span class="lock">&#128274; Di sistem asli, modul ini terbuka setelah modul sebelumnya selesai 100%</span>');
+ h+='<h4>Tujuan belajar</h4><p class="tujuan">'+m.tj+'</p>';
+ m.s.forEach(function(x,j){h+='<h4 id="sec'+j+'">'+(j+1)+'. '+x[0]+'</h4>'+(x[1]?'<p class="tujuan">'+x[1]+'</p>':'')+(x[2]?'<ul>'+x[2].map(li).join('')+'</ul>':'')});
+ h+='<h4 id="secI">Istilah penting</h4><div class="terms">'+m.i.map(function(t){return '<div><b>'+t[0]+'</b>'+t[1]+'</div>'}).join('')+'</div>';
+ h+='<h4 id="secC">'+m.c.j+'</h4><div class="contoh">'+m.c.l.join('<br>')+'</div>';
+ h+='<h4 id="secK">Yang perlu diingat</h4><div class="ingat"><ul>'+m.k.map(li).join('')+'</ul></div>';
+ h+='<h4>Tugas (nilai guru)</h4><p>'+m.t+'</p><h4>Praktek (nilai guru)</h4><p>'+m.x+'</p>';
+ h+=(i<MAT.length-1&&!done(i)?'<p class="small">Modul berikutnya terbuka setelah modul ini selesai 100% (materi, kuis, tugas, dan praktek).</p>':'')+'<div class="navq"><button class="btn" id="mprev"'+(i===0?' disabled':'')+'>Modul sebelumnya</button><button class="btn pri" id="mkuis"'+(RD[i]?'':' disabled')+'>'+(RD[i]?'Saya sudah paham, kerjakan kuis':'Baca materi sampai bawah dulu')+'</button><button class="btn" id="mnext"'+(i===MAT.length-1||!done(i)?' disabled':'')+'>Modul berikutnya</button></div>';
+ return h}
+function isOpen(i){return i===0||done(i-1)}
+function matRender(){
+ while(!isOpen(curM))curM--;
+ $('mtabs').innerHTML=MAT.map(function(x,j){var o=isOpen(j);return '<button class="tab'+(j===curM?' active':'')+'" data-j="'+j+'"'+(o?'':' disabled')+'>'+(o?'':'&#128274; ')+(j+1)+'. '+TN[j]+(FAV[j]?' &#9829;':'')+'</button>'}).join('');
+ $('mpanel').innerHTML=matHtml(curM);var mm=MAT[curM];
+ $('toc').innerHTML='<h3>Daftar isi</h3>'+mm.s.map(function(x,j){return '<a href="#" data-sec="sec'+j+'">'+(j+1)+'. '+x[0]+'</a>'}).join('')+'<a href="#" data-sec="secI">Istilah penting</a><a href="#" data-sec="secC">Contoh</a><a href="#" data-sec="secK">Yang perlu diingat</a>';
+ $('note').value=NT[curM]||'';$('nmsg').textContent='';chkRead(true)}
+function phone(){return document.documentElement.getAttribute('data-view')==='hp'}
+function shuf(n){var a=[],i,j,t;for(i=0;i<n;i++)a.push(i);for(i=n-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=a[i];a[i]=a[j];a[j]=t}return a}
+function startQ(i){ORD[i]=shuf(QZ[i].length);ANS[i]={};PG[i]=0;T0[i]=Date.now();delete TD[i]}
+function mmss(ms){var s=Math.floor(ms/1000),m=Math.floor(s/60);s=s%60;return (m<10?'0':'')+m+':'+(s<10?'0':'')+s}
+function quizHtml(i){
+ if(!ORD[i])startQ(i);
+ var a=ANS[i]||(ANS[i]={}),Q=QZ[i],O=ORD[i],N=Q.length,P=phone()?1:10,st=Math.floor((PG[i]||0)/P)*P,n=0,ok=0;
+ Q.forEach(function(q,j){if(a[j]!==undefined){n++;if(a[j]===q[2])ok++}});
+ var sc=Math.round(ok/N*100),nav='';
+ for(var p=0;p<N;p++){var j0=O[p],c='qn';if(a[j0]!==undefined)c+=a[j0]===Q[j0][2]?' ok':' no';if(p>=st&&p<st+P)c+=' cur';nav+='<button class="'+c+'" data-pos="'+p+'" aria-label="Soal '+(p+1)+'">'+(p+1)+'</button>'}
+ var side='<aside class="qside box"><div class="qt">&#9201; <span id="qtime">'+mmss(TD[i]!==undefined?TD[i]:Date.now()-T0[i])+'</span></div><div class="skor">Terjawab '+n+'/'+N+' &bull; Benar '+ok+'</div><div class="qbar"><i style="width:'+Math.round(n/N*100)+'%"></i></div>'+(n===N?'<p class="fin">Nilai '+sc+(sc>=70?' (lulus KKM)':' (di bawah KKM 70)')+'</p>':'')+'<div class="qnav">'+nav+'</div><div class="qacts"><button class="btn" id="ulang">Acak ulang</button></div></aside>';
+ var h='<div class="qmain">';
+ for(var p=st;p<Math.min(st+P,N);p++){var j=O[p],q=Q[j],r=a[j];
+  h+='<div class="qq"><p><b>'+(p+1)+'.</b> '+q[0]+'</p><div class="opts">'+q[1].map(function(s2,k){var c='qo';if(r!==undefined){if(k===q[2])c+=' good';else if(k===r)c+=' bad'}return '<button class="'+c+'" data-q="'+j+'" data-k="'+k+'"'+(r!==undefined?' disabled':'')+'>'+'ABCD'.charAt(k)+'. '+s2+'</button>'}).join('')+'</div></div>'}
+ h+='<div class="navq"><button class="btn pgn" data-st="'+(st-P)+'"'+(st===0?' disabled':'')+'>Sebelumnya</button><span class="small">Soal '+(st+1)+(P>1?'-'+Math.min(st+P,N):'')+' dari '+N+'</span><button class="btn pri pgn" data-st="'+(st+P)+'"'+(st+P>=N?' disabled':'')+'>Berikutnya</button></div></div>';
+ return '<div class="qlay">'+h+side+'</div>'}
+function kuisRender(){
+ var b=$('kbox');if(qSel>=0&&!(isOpen(qSel)&&S[qSel][0]))qSel=-1;if(qRun>=0&&!(isOpen(qRun)&&S[qRun][0]))qRun=-1;
+ if(qRun>=0){b.innerHTML='<div class="qhead"><h3>Modul '+(qRun+1)+': '+MAT[qRun].n+'</h3><button class="btn" id="kganti">Ganti modul</button></div><div id="quiz">'+quizHtml(qRun)+'</div>';return}
+ var h='<div class="mgrid">'+MAT.map(function(m,i){var o=isOpen(i),r=o&&S[i][0];return '<button class="mcard'+(i===qSel?' on':'')+'" data-m="'+i+'"'+(r?'':' disabled')+'><b>'+(r?'':'&#128274; ')+'MODUL '+(i+1)+'</b><span>'+m.n+'</span><small>'+(r?'60 soal &bull; '+(NL[i]!==undefined?'Nilai terbaik: '+NL[i]:'Belum dikerjakan'):(o?'Baca materinya dulu':'Selesaikan Modul '+i+' dulu'))+'</small></button>'}).join('')+'</div>';
+ h+=qSel>=0?'<div class="kstart"><div><b>Modul '+(qSel+1)+': '+MAT[qSel].n+'</b><br><span class="small">60 soal pilihan ganda A sampai D &bull; KKM 70</span></div><button class="btn pri" id="kmulai">Kerjakan kuis</button></div>':'<p class="small">Pilih salah satu modul di atas, lalu tekan Kerjakan kuis.</p>';
+ b.innerHTML=h}
+function refreshQ(){$('quiz').innerHTML=quizHtml(qRun)}
+function finish(){
+ var a=ANS[qRun],n=0,ok=0;QZ[qRun].forEach(function(q,j){if(a[j]!==undefined){n++;if(a[j]===q[2])ok++}});
+ if(n===QZ[qRun].length){if(TD[qRun]===undefined)TD[qRun]=Date.now()-T0[qRun];var sc=Math.round(ok/n*100);NL[qRun]=Math.max(NL[qRun]||0,sc);ss(NK,JSON.stringify(NL));if(sc>=70)burst();
+  if(sc>=70&&(qRun===0||done(qRun-1))){S[qRun][1]=1;save()}}}
+function route(){
+ if(!user)return;
+ var h=(location.hash||'#beranda').slice(1),v=['materi','kuis','rapor'].indexOf(h)>=0?h:'home';
+ ['home','materi','kuis','rapor'].forEach(function(x){$('v-'+x).classList.toggle('on',x===v)});
+ $('hdr').classList.toggle('mini',v!=='home');
+ Array.prototype.forEach.call(document.querySelectorAll('.nl'),function(a){a.classList.toggle('act',a.getAttribute('data-r')===(h||'beranda'))});
+ if(h!=='progres')window.scrollTo(0,0);
+ renderSide();
+ if(v==='materi')matRender();if(v==='kuis')kuisRender();if(v==='rapor')raporRender();if(v==='home'){renderProg();renderLanjut();renderFav()}
+ if(h==='progres')$('demo').scrollIntoView()}
+function enter(u){
+ user=u;KEY='lms-akl-progress:'+slug(u.nama);NK='lms-akl-nilai:'+slug(u.nama);S=blank();NL={};
+ try{var p=JSON.parse(ls(KEY)||'null');if(Array.isArray(p)&&p.length===MODS.length)S=p}catch(e){}
+ try{var q=JSON.parse(ls(NK)||'null');if(q&&typeof q==='object')NL=q}catch(e){}
+ RK='lms-akl-baca:'+slug(u.nama);HK='lms-akl-hari:'+slug(u.nama);NK2='lms-akl-catatan:'+slug(u.nama);FVK='lms-akl-fav:'+slug(u.nama);FAV={};try{var f0=JSON.parse(ls(FVK)||'null');if(f0&&typeof f0==='object')FAV=f0}catch(e){}RD={};HR=[];NT={};ORD={};T0={};TD={};
+ try{var h0=JSON.parse(ls(HK)||'null');if(Array.isArray(h0))HR=h0}catch(e){}
+ try{var n0=JSON.parse(ls(NK2)||'null');if(n0&&typeof n0==='object')NT=n0}catch(e){}
+ var tk=dk(new Date());if(HR.indexOf(tk)<0){HR.push(tk);ss(HK,JSON.stringify(HR))}
+ try{var r0=JSON.parse(ls(RK)||'null');if(r0&&typeof r0==='object')RD=r0}catch(e){}gm=false;$('reset').hidden=true;$('gform').hidden=true;$('gbtn').textContent='Mode guru';$('gmsg').textContent='';ANS={};PG={};qSel=-1;qRun=-1;curM=0;$('hi').textContent='Halo, '+u.nama.split(' ')[0]+'!';
+ $('uname').textContent=u.nama;$('ukelas').textContent=u.kelas;$('uname2').textContent=u.nama.split(' ')[0];$('av').textContent=u.nama.charAt(0).toUpperCase();$('v-login').hidden=true;$('app').hidden=false;route()}
+function masuk(){
+ var nama=$('nama').value.trim().replace(/\s+/g,' '),kelas=$('kelas').value.trim().replace(/\s+/g,' '),e=$('lerr');
+ if(nama.length<3||!/[A-Za-z]/.test(nama)){e.textContent='Isi nama lengkap dulu (minimal 3 huruf).';return}
+ if(kelas.length<2){e.textContent='Isi kelasmu, misalnya XI AKL 1.';return}
+ e.textContent='';var u={nama:nama,kelas:kelas};ss(UK,JSON.stringify(u));enter(u)}
+function keluar(){
+ if(nt){clearTimeout(nt);nt=null;ss(NK2,JSON.stringify(NT))}
+ try{localStorage.removeItem(UK)}catch(e){}
+ user=null;$('app').hidden=true;$('v-login').hidden=false;$('nama').value='';$('kelas').value='';location.hash=''}
+$('lmasuk').addEventListener('click',masuk);
+['nama','kelas'].forEach(function(i){$(i).addEventListener('keydown',function(e){if(e.key==='Enter')masuk()})});
+$('out').addEventListener('click',keluar);$('out2').addEventListener('click',keluar);
+window.addEventListener('hashchange',route);
+$('rows').addEventListener('click',function(e){
+ var b=e.target.closest('.cell');if(!gm||!b||b.tagName!=='BUTTON')return;
+ var i=+b.dataset.i,k=+b.dataset.k;S[i][k]=S[i][k]?0:1;
+ for(var j=i+1;j<MODS.length;j++){if(!done(j-1))S[j]=[0,0,0,0]}
+ save();renderProg();renderLanjut()});
+$('reset').addEventListener('click',function(){if(gm){S=blank();NL={};RD={};save();ss(NK,'{}');ss(RK,'{}');renderProg();renderLanjut()}});
+var GK='guru2026';
+$('gbtn').addEventListener('click',function(){
+ if(gm){gm=false;$('reset').hidden=true;$('gbtn').textContent='Mode guru';$('gmsg').textContent='';renderProg()}
+ else{$('gform').hidden=false;$('gkode').focus()}});
+function bukaGuru(){if($('gkode').value===GK){gm=true;$('gform').hidden=true;$('gkode').value='';$('reset').hidden=false;$('gbtn').textContent='Keluar mode guru';$('gmsg').textContent='Mode guru aktif: klik kotak Tugas atau Praktek untuk memberi nilai.';renderProg()}else $('gmsg').textContent='Kode guru salah.'}
+$('gok').addEventListener('click',bukaGuru);
+$('gkode').addEventListener('keydown',function(e){if(e.key==='Enter')bukaGuru()});
+$('lanjut').addEventListener('click',function(e){var b=e.target.closest('#lgo');if(!b)return;var i=+b.dataset.m;curM=i;
+ if(!S[i][0]||S[i][1]){location.hash='#materi'}else{qSel=i;qRun=-1;location.hash='#kuis'}});
+function chkRead(force){
+ if(!user||!$('v-materi').classList.contains('on'))return;
+ if(force&&document.documentElement.scrollHeight>window.innerHeight+5)return;
+ var b=$('mkuis');if(!b||RD[curM]||!isOpen(curM))return;
+ if(b.getBoundingClientRect().top<window.innerHeight-20){RD[curM]=1;ss(RK,JSON.stringify(RD));b.disabled=false;b.textContent='Saya sudah paham, kerjakan kuis'}}
+window.addEventListener('scroll',function(){chkRead(false)});
+$('mtabs').addEventListener('click',function(e){var b=e.target.closest('.tab');if(b){curM=+b.dataset.j;matRender()}});
+$('mpanel').addEventListener('click',function(e){
+ var id=e.target.id;
+ if(id==='mprev'&&curM>0){curM--;matRender();window.scrollTo(0,0)}
+ if(id==='mnext'&&curM<MAT.length-1){curM++;matRender();window.scrollTo(0,0)}
+ if(id==='mkuis'&&isOpen(curM)&&RD[curM]){S[curM][0]=1;save();qSel=curM;qRun=-1;location.hash='#kuis'}});
+$('kbox').addEventListener('click',function(e){
+ var t=e.target,b;
+ if(b=t.closest('.mcard')){qSel=+b.dataset.m;kuisRender();return}
+ if(t.id==='kmulai'){qRun=qSel;startQ(qRun);kuisRender();window.scrollTo(0,0);return}
+ if(t.id==='kganti'){qRun=-1;kuisRender();return}
+ if(b=t.closest('.qo')){ANS[qRun][+b.dataset.q]=+b.dataset.k;finish();refreshQ();return}
+ if(b=t.closest('.pgn')){if(!b.disabled){PG[qRun]=+b.dataset.st;refreshQ();$('quiz').scrollIntoView()}return}
+ if(b=t.closest('.qn')){PG[qRun]=+b.dataset.pos;refreshQ();$('quiz').scrollIntoView();return}
+ if(t.id==='ulang'){startQ(qRun);refreshQ()}});
+function dk(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function streakN(){var n=0,d=new Date();while(HR.indexOf(dk(d))>=0){n++;d.setDate(d.getDate()-1)}return n}
+function renderSide(){
+ $('streak').innerHTML='&#128293; '+streakN()+' hari belajar berturut-turut';
+ $('smods').innerHTML=MODS.map(function(m,i){var o=isOpen(i);return '<button data-m="'+i+'"'+(o?'':' disabled')+'>'+(done(i)?'&#10003;':o?'&bull;':'&#128274;')+' '+(i+1)+'. '+TN[i]+(FAV[i]?' <span class="fv">&#9829;</span>':'')+'</button>'}).join('')}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function raporRender(){
+ var dn=S.filter(function(x){return x.every(Boolean)}).length,nl=Object.keys(NL).map(function(k){return NL[k]}),avg=nl.length?Math.round(nl.reduce(function(a,b){return a+b},0)/nl.length):'-',ps=nl.filter(function(x){return x>=70}).length,sk=streakN(),rd=Object.keys(RD).filter(function(k){return RD[k]}).length;
+ var h='<div class="rstats"><div class="stat"><b>'+dn+'/'+MODS.length+'</b><span>Modul selesai</span></div><div class="stat"><b>'+avg+'</b><span>Rata-rata nilai kuis</span></div><div class="stat"><b>'+ps+'/'+MODS.length+'</b><span>Kuis lulus (nilai 70+)</span></div><div class="stat"><b>'+sk+'</b><span>Hari belajar berturut-turut</span></div></div>';
+ h+='<p><b>'+esc(user.nama)+'</b> &bull; '+esc(user.kelas)+'</p><div class="rsec">Nilai kuis per modul</div>';
+ MAT.forEach(function(m,i){var v=NL[i];h+='<div class="brow"><span>'+(i+1)+'. '+TN[i]+'</span><div class="bt"><i class="'+(v>=70?'':'low')+'" style="width:'+(v||0)+'%"></i><u></u></div><b>'+(v!==undefined?v:'-')+'</b></div>'});
+ h+='<p class="small">Garis putus-putus menandai nilai minimal 70.</p><div class="rsec">Status tiap tahap</div><div class="rscroll"><table class="led"><thead><tr><th>Modul</th><th class="c">Materi</th><th class="c">Kuis</th><th class="c">Tugas</th><th class="c">Praktek</th></tr></thead><tbody>'+MAT.map(function(m,i){return '<tr><td>'+(i+1)+'. '+TN[i]+'</td>'+[0,1,2,3].map(function(k){return '<td class="c">'+(S[i][k]?'&#10003;':'-')+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>';
+ var bd=[['&#127754;','Penyelam baru','Sudah masuk LMS',true],['&#128214;','Kutu buku','Membaca 3 materi sampai selesai',rd>=3],['&#127919;','Tepat sasaran','Nilai kuis 90 atau lebih',nl.some(function(x){return x>=90})],['&#128293;','Rajin belajar','Belajar 3 hari berturut-turut',sk>=3],['&#127941;','Modul tuntas','Menyelesaikan 1 modul penuh',dn>=1],['&#127942;','Juara kuis','Lulus kuis semua modul',ps===MODS.length]];
+ h+='<div class="rsec">Lencana</div><div class="badges">'+bd.map(function(x){return '<div class="badge'+(x[3]?' on':'')+'"><i>'+x[0]+'</i><b>'+x[1]+'</b><span>'+x[2]+'</span></div>'}).join('')+'</div><p style="margin-top:18px"><button class="btn pri" id="rprint">Cetak rapor</button></p>';
+ $('rbox').innerHTML=h}
+$('rbox').addEventListener('click',function(e){if(e.target.id==='rprint')window.print()});
+$('smods').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;curM=+b.dataset.m;if((location.hash||'')==='#materi')matRender();else location.hash='#materi'});
+$('toc').addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();var el=document.getElementById(a.getAttribute('data-sec'));if(el)el.scrollIntoView({behavior:'smooth',block:'start'})});
+var nt=null;
+$('note').addEventListener('input',function(){NT[curM]=$('note').value;$('nmsg').textContent='Menyimpan...';clearTimeout(nt);nt=setTimeout(function(){nt=null;ss(NK2,JSON.stringify(NT));$('nmsg').textContent='Catatan tersimpan'},500)});
+setInterval(function(){var el=document.getElementById('qtime');if(el&&qRun>=0&&TD[qRun]===undefined&&T0[qRun])el.textContent=mmss(Date.now()-T0[qRun])},1000);
+function applyView(){var p=ls('lms-akl-view'),pref=(p==='hp'||p==='lap')?p:'auto',m=pref==='auto'?(window.innerWidth<900?'hp':'lap'):pref,d=document.documentElement,ch=d.getAttribute('data-view')!==m;d.setAttribute('data-view',m);d.setAttribute('data-pref',pref);return ch}
+function rerender(){if(!user)return;if(qRun>=0&&$('v-kuis').classList.contains('on'))refreshQ();renderProg();renderSide()}
+function setView(v){ss('lms-akl-view',v);applyView();rerender()}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.vsw button');if(b)setView(b.getAttribute('data-v'))});
+var rz=null;
+window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){if(applyView())rerender()},150)});
+applyView();
+var HP='<svg viewBox="0 0 32 30" aria-hidden="true"><path d="M16 28C6 20 2 14 2 9a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 5-4 11-14 19z"/></svg>';
+function renderFav(){
+ var f=[];MAT.forEach(function(m,i){if(FAV[i])f.push(i)});
+ $('favs').innerHTML=f.length?'<div class="favrow"><span>&#9829; Favoritmu</span>'+f.map(function(i){return '<button class="chip" data-m="'+i+'">'+(i+1)+'. '+TN[i]+'</button>'}).join('')+'</div>':''}
+$('favs').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;curM=+b.dataset.m;location.hash='#materi'});
+$('mpanel').addEventListener('click',function(e){
+ if(!e.target.closest('#mfav'))return;
+ FAV[curM]=FAV[curM]?0:1;ss(FVK,JSON.stringify(FAV));matRender();renderSide()});
+function burst(){
+ if(!document.createElement)return;
+ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ var w=document.createElement('div');w.className='burst';
+ for(var i=0;i<24;i++){var h=document.createElement('i');h.innerHTML=HP;h.style.cssText='--x:'+Math.round(Math.random()*560-280)+'px;--y:'+Math.round(-(120+Math.random()*340))+'px;--r:'+Math.round(Math.random()*120-60)+'deg;--c:'+(i%2?'#8b5cf6':'#3b82f6')+';animation-delay:'+(Math.random()*.25).toFixed(2)+'s';w.appendChild(h)}
+ document.body.appendChild(w);setTimeout(function(){if(w.parentNode)w.parentNode.removeChild(w)},2200)}
+var u0=null;try{u0=JSON.parse(ls(UK)||'null')}catch(e){}
+if(u0&&u0.nama&&u0.kelas)enter(u0);
+
+</script>
+</body>
+</html>
